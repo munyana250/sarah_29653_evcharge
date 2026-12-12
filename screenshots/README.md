@@ -25,6 +25,10 @@ The same outputs are saved as text in [output/](output/). Screenshots of the app
 
 ![PDB, admin user, tablespaces, quotas and archive log mode](phase3_01_verify_pdb.png)
 
+**The tablespaces, with the PDB, the user and the time**
+
+![Tablespaces](phase3_02_tablespaces.png)
+
 ## Phase IV
 
 **Tables with row counts, and sample rows**

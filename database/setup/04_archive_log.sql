@@ -32,4 +32,4 @@ ARCHIVE LOG LIST
    EM Express was removed in Oracle Database 23ai, so this PDB cannot use it. On 19c or 21c:
    EXEC DBMS_XDB_CONFIG.SETHTTPSPORT(5553);
    then open https://localhost:5553/em
-   We use SQL Developer's DBA panel instead, as the brief allows. */
+   We use SQL Developer instead, as the brief allows: see queries/07_tablespaces_page.sql. */

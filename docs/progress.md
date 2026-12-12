@@ -6,7 +6,7 @@
 |---|---|---|
 | I | ✅ Explanation, diagram (draw.io and PDF), public link, README section | 👤 Open the diagram in your own draw.io account and learn to change it |
 | II | ✅ Dataset, card, profiling, normalization, mapping, dictionary, ERD, demo note | 👤 Practise tracing one record |
-| III | ✅ PDB, user, tablespaces, archive log, verification | 👤 One screenshot: SQL Developer DBA panel |
+| III | ✅ PDB, user, tablespaces, archive log, verification | 👤 One screenshot: tablespaces query in SQL Developer |
 | IV | ✅ 13 tables, constraints, indexes, 5 views, loading, tests, queries, screenshots | – |
 | V | ✅ 6 functions, 4 procedures, 2 packages, 5 analyses, tests, screenshots | – |
 | VI | ✅ Holidays, audit log, 13 triggers, roles, injection test, trace, report | 👤 Report question 8 in your own words |

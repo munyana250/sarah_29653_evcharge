@@ -18,4 +18,4 @@ password is stored. With SQLcl you can also use `sqlcl sys@localhost:1521/FREE a
 
 **Why separate data and index tablespaces?** To manage size, place and backup separately. It does not make queries faster by itself.
 
-**Where is EM Express?** It was removed in 23ai. We use SQL Developer's DBA panel. On 19c the port would be 5553.
+**Where is EM Express?** It was removed in 23ai. We use SQL Developer instead, as the brief allows. Its VS Code version has no tablespaces page, so `queries/07_tablespaces_page.sql` shows the same information. On 19c the port would be 5553.

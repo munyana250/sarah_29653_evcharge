@@ -1,0 +1,17 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:20:44
+
+1 row selected. 
+
+
+PDB_NAME                       DB_USER        KIGALI_TIME      TABLESPACE_NAME                CONTENTS              STATUS       SIZE_MB AUT     MAX_MB
+------------------------------ -------------- ---------------- ------------------------------ --------------------- --------- ---------- --- ----------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 00:20 EVCHARGE_DATA                  PERMANENT             ONLINE           100 YES       1024
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 00:20 EVCHARGE_IDX                   PERMANENT             ONLINE            50 YES        500
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 00:20 EVCHARGE_TEMP                  TEMPORARY             ONLINE            50 YES        500
+
+3 rows selected. 
+

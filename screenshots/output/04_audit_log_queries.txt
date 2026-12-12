@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:06:07
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:23:05
 
 1 row selected. 
 
@@ -10,30 +10,18 @@ WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:06:07
 
   AUDIT_ID DB_USER      LOGGED           RULE_DAY       TABLE_NAME         OPERATION RESULT   MESSAGE                                                                 
 ---------- ------------ ---------------- -------------- ------------------ --------- -------- ------------------------------------------------------------------------
-      2600 SARAH_ADMIN  2026-12-13 00:05 2026-12-13 SUN APP_CONFIG         CONFIG    ALLOWED  Test date switched off                                                  
-      2599 SARAH_ADMIN  2026-12-13 00:05 2026-12-19 SAT SITE               INSERT    ALLOWED                                                                          
-      2598 SARAH_ADMIN  2026-12-13 00:05 2026-12-19 SAT APP_CONFIG         CONFIG    ALLOWED  Test date 2026-12-19                                                    
-      2597 SARAH_ADMIN  2026-12-13 00:05 2026-12-26 SAT SITE               INSERT    DENIED   Employees cannot INSERT on SITE today, Saturday 26 December 2026,       
-                                                                                              because it is a public holiday. Changes are allowed on weekends that are
-                                                                                              not holidays.                                                           
-
-      2596 SARAH_ADMIN  2026-12-13 00:05 2026-12-26 SAT APP_CONFIG         CONFIG    ALLOWED  Test date 2026-12-26                                                    
-      2595 SARAH_ADMIN  2026-12-13 00:05 2026-12-16 WED PAYMENT            DELETE    DENIED   Employees cannot DELETE on PAYMENT today, Wednesday 16 December 2026,   
-                                                                                              because it is a weekday. Changes are allowed on weekends that are not   
-                                                                                              holidays.                                                               
-
-      2594 SARAH_ADMIN  2026-12-13 00:05 2026-12-16 WED TARIFF             UPDATE    DENIED   Employees cannot UPDATE on TARIFF today, Wednesday 16 December 2026,    
-                                                                                              because it is a weekday. Changes are allowed on weekends that are not   
-                                                                                              holidays.                                                               
-
-      2593 SARAH_ADMIN  2026-12-13 00:05 2026-12-16 WED SITE               INSERT    DENIED   Employees cannot INSERT on SITE today, Wednesday 16 December 2026,      
-                                                                                              because it is a weekday. Changes are allowed on weekends that are not   
-                                                                                              holidays.                                                               
-
-      2592 SARAH_ADMIN  2026-12-13 00:05 2026-12-16 WED APP_CONFIG         CONFIG    ALLOWED  Test date 2026-12-16                                                    
-      2591 SARAH_ADMIN  2026-12-13 00:05 2026-12-19 SAT INVOICE            UPDATE    ALLOWED                                                                          
-      2590 SARAH_ADMIN  2026-12-13 00:05 2026-12-19 SAT PAYMENT            INSERT    ALLOWED                                                                          
-      2589 SARAH_ADMIN  2026-12-13 00:05 2026-12-19 SAT INVOICE            INSERT    ALLOWED                                                                          
+      2745 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN INVOICE            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      2744 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN PAYMENT            INSERT    ALLOWED                                                                          
+      2743 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN INVOICE            INSERT    ALLOWED  Self-service channel, not an employee                                   
+      2742 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      2741 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN CHARGING_SESSION   UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      2740 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      2739 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN CHARGING_SESSION   INSERT    ALLOWED  Self-service channel, not an employee                                   
+      2738 EVC_CHANNEL  2026-12-13 00:23 2026-12-13 SUN DRIVER_SITE        INSERT    ALLOWED  Self-service channel, not an employee                                   
+      2737 EVC_CLERK    2026-12-13 00:22 2026-12-13 SUN INVOICE            UPDATE    ALLOWED                                                                          
+      2736 SARAH_ADMIN  2026-12-13 00:22 2026-12-13 SUN APP_CONFIG         CONFIG    ALLOWED  Test date switched off                                                  
+      2735 SARAH_ADMIN  2026-12-13 00:22 2026-12-19 SAT PAYMENT            INSERT    DENIED   Invoice 1 would be overpaid                                             
+      2734 SARAH_ADMIN  2026-12-13 00:22 2026-12-19 SAT APP_CONFIG         CONFIG    ALLOWED  Test date 2026-12-19                                                    
 
 12 rows selected. 
 
@@ -41,26 +29,26 @@ WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:06:07
 
 DB_USER      TABLE_NAME            ALLOWED     DENIED
 ------------ ------------------ ---------- ----------
-SARAH_ADMIN  SITE                       49        117
-SARAH_ADMIN  PAYMENT                   277         49
-SARAH_ADMIN  TARIFF                     50         30
+SARAH_ADMIN  SITE                       51        122
+SARAH_ADMIN  PAYMENT                   291         51
+SARAH_ADMIN  TARIFF                     55         31
 EVC_CLERK    DRIVER_SITE                 0          7
-EVC_CLERK    INVOICE                    12          6
-SARAH_ADMIN  DRIVER                    102          3
-SARAH_ADMIN  APP_CONFIG                467          0
-SARAH_ADMIN  INVOICE                   327          0
-SARAH_ADMIN  CHARGING_SESSION          306          0
-SARAH_ADMIN  STATION                   230          0
-SARAH_ADMIN  DRIVER_SITE               166          0
-SARAH_ADMIN  MAINTENANCE_TICKET        129          0
-EVC_CHANNEL  STATION                    40          0
-EVC_CHANNEL  CHARGING_SESSION           40          0
-EVC_CHANNEL  INVOICE                    40          0
-EVC_CHANNEL  PAYMENT                    20          0
-SARAH_ADMIN  EMPLOYEE                   20          0
-EVC_CHANNEL  DRIVER_SITE                20          0
-SARAH_ADMIN  FACILITY_TYPE              10          0
-SARAH_ADMIN  PLATFORM                   10          0
+EVC_CLERK    INVOICE                    13          6
+SARAH_ADMIN  DRIVER                    111          3
+SARAH_ADMIN  APP_CONFIG                488          0
+SARAH_ADMIN  INVOICE                   343          0
+SARAH_ADMIN  CHARGING_SESSION          329          0
+SARAH_ADMIN  STATION                   244          0
+SARAH_ADMIN  DRIVER_SITE               176          0
+SARAH_ADMIN  MAINTENANCE_TICKET        137          0
+EVC_CHANNEL  STATION                    42          0
+EVC_CHANNEL  CHARGING_SESSION           42          0
+EVC_CHANNEL  INVOICE                    42          0
+SARAH_ADMIN  EMPLOYEE                   22          0
+EVC_CHANNEL  PAYMENT                    21          0
+EVC_CHANNEL  DRIVER_SITE                21          0
+SARAH_ADMIN  FACILITY_TYPE              12          0
+SARAH_ADMIN  PLATFORM                   12          0
 
 20 rows selected. 
 
@@ -68,11 +56,11 @@ SARAH_ADMIN  PLATFORM                   10          0
 
 DB_USER      LOGGED_AT           MESSAGE                                                                 
 ------------ ------------------- ------------------------------------------------------------------------
-SARAH_ADMIN  2026-12-13 00:05:57 Test date switched off                                                  
-SARAH_ADMIN  2026-12-13 00:05:57 Test date 2026-12-19                                                    
-SARAH_ADMIN  2026-12-13 00:05:57 Test date 2026-12-26                                                    
-SARAH_ADMIN  2026-12-13 00:05:57 Test date 2026-12-16                                                    
-SARAH_ADMIN  2026-12-13 00:05:57 Test date 2026-12-19                                                    
+SARAH_ADMIN  2026-12-13 00:22:52 Test date switched off                                                  
+SARAH_ADMIN  2026-12-13 00:22:52 Test date 2026-12-19                                                    
+SARAH_ADMIN  2026-12-13 00:22:52 Test date 2026-12-25                                                    
+SARAH_ADMIN  2026-12-13 00:22:52 Test date 2027-01-02                                                    
+SARAH_ADMIN  2026-12-13 00:22:52 Test date 2026-12-26                                                    
 
 5 rows selected. 
 
