@@ -48,6 +48,8 @@ and nine audit rows remained. If the audit row cannot be written, the change is 
 One limit: an ALLOWED row means "this attempt was accepted". If the user rolls back later, the row stays. That is correct for
 a log of attempts.
 
+A delete can also give two audit rows: deleting a driver cascades to DRIVER_SITE, and the trigger of that table logs its part.
+
 ## Q4. Performance: what does TKPROF show?
 
 Transaction A: one driver starts, ends and pays one session. Transaction B: bulk billing of 379 sessions.
@@ -89,6 +91,9 @@ charge on a Monday. Every other user is treated as an employee, so a new account
 
 **Limit we know:** a DBA can disable a trigger. In a real company the owner of the tables would not be used for daily work.
 
+**One table is outside the rule:** APP_CONFIG. The test date is stored there, so a trigger on it would stop us from switching the test
+date off on a weekday. No role has access to it, and each change of the test date is logged.
+
 ## Q6. SQL injection
 
 **Where:** only where text is joined into dynamic SQL. Static SQL in PL/SQL always uses bind variables. We have one dynamic
@@ -117,6 +122,9 @@ otherwise today's date in Kigali. `prc_set_test_date` sets it. Only sarah_admin 
 | Sat 19 and Sun 20 Dec 2026 | INSERT | Allowed | Allowed |
 | Sat 26 Dec 2026, Boxing Day | INSERT | Denied | ORA-20100, public holiday |
 | Sat 2 Jan 2027, holiday | INSERT | Denied | ORA-20100, public holiday |
+
+**All protected tables:** on the Wednesday and on the holiday, INSERT, UPDATE and DELETE were tried on each of the 13 tables: 39 of 39
+were refused both times. On the normal Saturday, all 39 were allowed (`tests/11_test_remaining.sql`).
 
 Message shown to the user: *"Employees cannot INSERT on SITE today, Saturday 26 December 2026, because it is a public holiday.
 Changes are allowed on weekends that are not holidays."*

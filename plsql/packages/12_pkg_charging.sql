@@ -88,6 +88,8 @@ CREATE OR REPLACE PACKAGE BODY pkg_charging AS
     FORALL i IN INDICES OF v_paid
       INSERT INTO payment (invoice_id, amount_rwf, paid_at, method, status)
       VALUES (v_ids(i), p_batch(i).cost_rwf, v_issued(i), 'SOURCE', 'APPROVED');
+  EXCEPTION
+    WHEN OTHERS THEN pkg_errors.prc_raise_unexpected('pkg_charging.prc_save_batch');
   END prc_save_batch;
 
   -- ---------- PUBLIC: daily operations ----------
@@ -95,6 +97,8 @@ CREATE OR REPLACE PACKAGE BODY pkg_charging AS
                                p_session_id OUT charging_session.session_id%TYPE) IS
   BEGIN
     sarah_admin.prc_start_session(p_driver_id, p_station_id, p_session_id);
+  EXCEPTION
+    WHEN OTHERS THEN pkg_errors.prc_raise_unexpected('pkg_charging.prc_start_session');   -- clear messages pass through unchanged
   END prc_start_session;
 
   PROCEDURE prc_end_session (p_session_id IN charging_session.session_id%TYPE, p_energy_kwh IN charging_session.energy_kwh%TYPE,
@@ -102,6 +106,8 @@ CREATE OR REPLACE PACKAGE BODY pkg_charging AS
                              p_cost_rwf OUT invoice.amount_rwf%TYPE, p_invoice_id OUT invoice.invoice_id%TYPE) IS
   BEGIN
     sarah_admin.prc_end_session(p_session_id, p_energy_kwh, p_fault_note, p_cost_rwf, p_invoice_id);
+  EXCEPTION
+    WHEN OTHERS THEN pkg_errors.prc_raise_unexpected('pkg_charging.prc_end_session');   -- clear messages pass through unchanged
   END prc_end_session;
 
   PROCEDURE prc_record_payment (p_invoice_id IN invoice.invoice_id%TYPE, p_method IN payment.method%TYPE,
@@ -109,6 +115,8 @@ CREATE OR REPLACE PACKAGE BODY pkg_charging AS
                                 p_amount_rwf IN OUT NUMBER) IS
   BEGIN
     sarah_admin.prc_record_payment(p_invoice_id, p_method, p_provider_ref, p_is_approved, p_amount_rwf);
+  EXCEPTION
+    WHEN OTHERS THEN pkg_errors.prc_raise_unexpected('pkg_charging.prc_record_payment');   -- clear messages pass through unchanged
   END prc_record_payment;
 
   -- ---------- PUBLIC: back office ----------

@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:23:08
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 23:01:16
 
 1 row selected. 
 
@@ -21,7 +21,7 @@ PHASE IV: TABLES AND DATA
 PHASE V: PL/SQL
   PASS  Every object compiled                                     0 invalid
   PASS  fn_session_cost: 0.58 USD                                 856 RWF
-  PASS  prc_start_session opens a session                         session 10000113
+  PASS  prc_start_session opens a session                         session 10000060
   PASS  A second car on the same station is refused               ORA-20004: Station 129465 is not available. Please choose another station.
   PASS  prc_end_session makes an invoice                          2500 RWF for 10 kWh
   PASS  prc_record_payment returns the balance (IN OUT)           1500 RWF still to pay

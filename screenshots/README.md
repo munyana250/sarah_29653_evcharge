@@ -61,9 +61,9 @@ The same outputs are saved as text in [output/](output/). Screenshots of the app
 
 ![No compilation errors, and the code of one procedure](phase5_01_compiled_objects.png)
 
-**All 81 tests: expected against actual**
+**All 120 tests: expected against actual**
 
-![All 81 tests: expected against actual](phase5_02_test_results.png)
+![All 120 tests: expected against actual](phase5_02_test_results.png)
 
 **A transaction that fails part-way changes nothing**
 

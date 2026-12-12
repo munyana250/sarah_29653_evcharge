@@ -86,7 +86,7 @@ can charge at two sites. So the distance belongs to the pair, and the pair needs
 | Raw file, exactly as downloaded | [station_data_dataverse.csv](data/raw/station_data_dataverse.csv) |
 | Dataset card, with the quality problems counted | [dataset_card.md](data/dataset_card.md) |
 | UNF → 1NF → 2NF → 3NF with real rows, and where each field went | [normalization.md](docs/design/normalization.md) |
-| ERD and data dictionary | [erd.png](docs/design/erd.png), [data_dictionary.md](docs/design/data_dictionary.md) |
+| ERD and data dictionary | [erd.png](docs/design/erd.png), [draw.io source](docs/design/erd.drawio), [data_dictionary.md](docs/design/data_dictionary.md) |
 | One record followed from the file to the tables | [trace_one_record.md](docs/design/trace_one_record.md) |
 
 ### Phase III – Database Creation
@@ -137,7 +137,7 @@ The rules of the business live here, not in the app. A summary is in [PL/SQL, tr
 | 6 functions | [plsql/functions/](plsql/functions/) |
 | 2 packages: `pkg_charging` and `pkg_errors` | [plsql/packages/](plsql/packages/) |
 | 5 window-function analyses | [plsql/analytics/](plsql/analytics/README.md) |
-| 81 tests, all passing | [tests/](tests/README.md), [results](screenshots/phase5_02_test_results.png) |
+| 120 tests, all passing: normal, edge and invalid cases for every subprogram | [tests/](tests/README.md), [results](screenshots/phase5_02_test_results.png) |
 
 Some answers the analyses gave:
 - **14 of the 85 drivers use 51% of all the energy.** Losing a few of them would hurt.
@@ -149,7 +149,7 @@ This screenshot shows what happens when ending a session fails half-way. The sta
 
 ![Rollback test](screenshots/phase5_03_rollback_test.png)
 
-More screenshots: [compiled code](screenshots/phase5_01_compiled_objects.png) · [all 81 tests](screenshots/phase5_02_test_results.png) ·
+More screenshots: [compiled code](screenshots/phase5_01_compiled_objects.png) · [all 120 tests](screenshots/phase5_02_test_results.png) ·
 [sites ranked by income](screenshots/phase5_04_window_function.png)
 
 ### Phase VI – Triggers, Auditing and Security
@@ -202,7 +202,7 @@ More screenshots: [audit log](screenshots/phase6_02_audit_log.png) · [SQL injec
 and maintenance tickets. None of these procedures commits, because only the caller knows when the whole job is finished.
 
 **How the data is protected**
-- **Day rule:** triggers on 13 tables refuse changes by employees on weekdays and holidays. On `PAYMENT` a compound trigger also stops an invoice from being overpaid.
+- **Day rule:** triggers on 13 tables refuse changes by employees on weekdays and holidays. All 39 combinations (13 tables, three operations) are tested. On `PAYMENT` a compound trigger also stops an invoice from being overpaid.
 - **Audit log:** it is written in a separate (autonomous) transaction, so a DENIED row survives the rollback.
 - **Roles:** staff, stations and analysts have separate accounts, and none of them can touch a business table directly. The station account
   is free from the day rule, because drivers also need to charge on a Monday.
@@ -247,7 +247,7 @@ trace/run_tkprof.sh
 | 5 | `database/dml/11_run_billing.sql` | Invoices and payments for the dataset |
 | 6 | `plsql/triggers/01` to `08` | Holidays, audit log, rule, triggers, secure search, users |
 | 7 | `queries/01` to `03`, `plsql/analytics/01` to `05` | Queries, execution plan, window functions |
-| 8 | `tests/00` to `05`, `07`, `09`, `08` (as clerk), `10` (as channel), `06` | All tests; `06` shows the results |
+| 8 | `tests/00` to `05`, `11`, `07`, `09`, `08` (as clerk), `10` (as channel), `06` | All tests; `06` shows the results |
 | 9 | `queries/04_audit_log_queries.sql` | Audit log |
 | Any time | `queries/00`, `05`, `06`, `07` | One-click check, tables and sample rows, compile check, tablespaces. They only read, and `05` to `07` are not part of `run_all.sh` |
 

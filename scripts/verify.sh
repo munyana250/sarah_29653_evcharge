@@ -32,7 +32,7 @@ run 0 queries/01_trace_one_record.sql
 run 0 queries/03_explain_plan.sql
 for f in plsql/analytics/*.sql tests/00*.sql tests/01*.sql tests/02*.sql; do run 0 "$f"; done
 run 1 tests/03_test_package.sql
-for f in tests/04*.sql tests/05*.sql tests/07*.sql tests/09*.sql; do run 0 "$f"; done
+for f in tests/04*.sql tests/05*.sql tests/11*.sql tests/07*.sql tests/09*.sql; do run 0 "$f"; done
 run 4 -u clerk tests/08_test_privileges.sql
 run 2 -u channel tests/10_test_self_service.sql
 run 0 tests/06_show_results.sql

@@ -202,7 +202,7 @@ Phase II; Phase IV added the types, the reasons and the delete rules. Diagram: [
 
 | Column | Data type | Null? | Constraints | Why / description |
 |---|---|---|---|---|
-| audit_id | NUMBER | No | PK `pk_audit_log`, CK `sys_c009056`, identity | Order of the attempts |
+| audit_id | NUMBER | No | PK `pk_audit_log`, identity | Order of the attempts |
 | db_user | VARCHAR2(128) | No | — | Who was logged in |
 | logged_at | TIMESTAMP(6) | No | — | The real date and time in Kigali |
 | rule_date | DATE | No | — | The date the rule used (different only during tests) |

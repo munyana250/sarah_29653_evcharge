@@ -12,7 +12,7 @@
 | VI | ✅ Holidays, audit log, 13 triggers, roles, injection test, trace, report | 👤 Report question 8 in your own words |
 | VII | ✅ README, app, pipeline diagram, slides, demo script | 👤 "Challenges" in the README; slide 10; email to the lecturer; rehearsal |
 
-Last full rebuild: 2026-12-12 with `scripts/run_all.sh`. Every script behaved as expected, and 81 of 81 tests passed.
+Last full rebuild: 2026-12-13 with `scripts/run_all.sh`. Every script behaved as expected, and 120 of 120 tests passed.
 
 ## To check
 - `docs/proposal/` is empty: add your Phase 0 proposal. If it named another innovation, explain the change in the README.

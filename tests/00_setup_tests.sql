@@ -28,6 +28,10 @@ BEGIN
   INSERT INTO test_result (subprogram, category, description, expected, actual)
   VALUES (p_subprogram, p_category, p_description, p_expected, SUBSTR(p_actual, 1, 400));
   COMMIT;
+EXCEPTION
+  WHEN OTHERS THEN
+    ROLLBACK;
+    RAISE;                                            -- a test that cannot be recorded must not stay hidden
 END prc_log_test;
 /
 -- After Phase VI, changes are refused on weekdays. If that rule is installed, the tests ask for a
@@ -39,6 +43,8 @@ BEGIN
   IF v_installed = 1 THEN
     EXECUTE IMMEDIATE 'BEGIN prc_set_test_date(:d); END;' USING CASE WHEN p_on THEN DATE '2026-12-19' END;
   END IF;
+EXCEPTION
+  WHEN OTHERS THEN pkg_errors.prc_raise_unexpected('prc_use_test_day');
 END prc_use_test_day;
 /
 SELECT name, type, line, text FROM user_errors;

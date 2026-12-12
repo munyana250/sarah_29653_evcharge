@@ -1,7 +1,7 @@
 # Phase II Walkthrough: data and 3NF
 
 **Built:** `data/dataset_card.md`, `scripts/profile_data.py`, `docs/design/normalization.md`, `trace_one_record.md`, data dictionary, ERD.
-**Run:** `python3 scripts/profile_data.py` (reads only). The ERD is drawn from the live tables by `scripts/draw_erd.py`.
+**Run:** `python3 scripts/profile_data.py` (reads only). The ERD is `docs/design/erd.drawio`; `scripts/draw_erd.py` builds it from the live tables, so it always matches them.
 
 ## Likely defence questions
 **Why is DRIVER_SITE a junction table?** One driver uses many sites (34 do) and one site has many drivers. Also, distance depends on both together.
