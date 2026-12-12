@@ -1,0 +1,40 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:23
+
+1 row selected. 
+
+
+Trigger TRG_PAYMENT_COMPOUND compiled
+
+
+0 rows selected. 
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE            
+-------------------------------------------------------------------------------------------------------------------------------- -----------------------
+PRC_SEARCH_SESSIONS                                                                                                              PROCEDURE              
+
+1 row selected. 
+
+
+TRIGGER_NAME                     TRIGGER_TYPE     TRIGGERING_EVENT             TABLE_NAME           STATUS  
+-------------------------------- ---------------- ---------------------------- -------------------- --------
+TRG_CHARGING_SESSION_DAY_RULE    BEFORE STATEMENT INSERT OR UPDATE OR DELETE   CHARGING_SESSION     ENABLED 
+TRG_DRIVER_DAY_RULE              BEFORE STATEMENT INSERT OR UPDATE OR DELETE   DRIVER               ENABLED 
+TRG_DRIVER_SITE_DAY_RULE         BEFORE STATEMENT INSERT OR UPDATE OR DELETE   DRIVER_SITE          ENABLED 
+TRG_EMPLOYEE_DAY_RULE            BEFORE STATEMENT INSERT OR UPDATE OR DELETE   EMPLOYEE             ENABLED 
+TRG_FACILITY_TYPE_DAY_RULE       BEFORE STATEMENT INSERT OR UPDATE OR DELETE   FACILITY_TYPE        ENABLED 
+TRG_HOLIDAYS_DAY_RULE            BEFORE STATEMENT INSERT OR UPDATE OR DELETE   HOLIDAYS             ENABLED 
+TRG_INVOICE_DAY_RULE             BEFORE STATEMENT INSERT OR UPDATE OR DELETE   INVOICE              ENABLED 
+TRG_MAINTENANCE_TICKET_DAY_RULE  BEFORE STATEMENT INSERT OR UPDATE OR DELETE   MAINTENANCE_TICKET   ENABLED 
+TRG_PAYMENT_COMPOUND             COMPOUND         INSERT OR UPDATE OR DELETE   PAYMENT              ENABLED 
+TRG_PLATFORM_DAY_RULE            BEFORE STATEMENT INSERT OR UPDATE OR DELETE   PLATFORM             ENABLED 
+TRG_SITE_DAY_RULE                BEFORE STATEMENT INSERT OR UPDATE OR DELETE   SITE                 ENABLED 
+TRG_STATION_DAY_RULE             BEFORE STATEMENT INSERT OR UPDATE OR DELETE   STATION              ENABLED 
+TRG_TARIFF_DAY_RULE              BEFORE STATEMENT INSERT OR UPDATE OR DELETE   TARIFF               ENABLED 
+
+13 rows selected. 
+

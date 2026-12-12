@@ -1,0 +1,72 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:07:18
+
+1 row selected. 
+
+1. The last 12 attempts
+
+  AUDIT_ID DB_USER      LOGGED           RULE_DAY       TABLE_NAME         OPERATION RESULT   MESSAGE                                                                 
+---------- ------------ ---------------- -------------- ------------------ --------- -------- ------------------------------------------------------------------------
+       500 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT INVOICE            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+       499 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT PAYMENT            INSERT    ALLOWED                                                                          
+       498 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT INVOICE            INSERT    ALLOWED  Self-service channel, not an employee                                   
+       497 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+       496 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT CHARGING_SESSION   UPDATE    ALLOWED  Self-service channel, not an employee                                   
+       495 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+       494 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT CHARGING_SESSION   INSERT    ALLOWED  Self-service channel, not an employee                                   
+       493 EVC_CHANNEL  2026-12-12 16:07 2026-12-12 SAT DRIVER_SITE        INSERT    ALLOWED  Self-service channel, not an employee                                   
+       492 EVC_CLERK    2026-12-12 16:07 2026-12-12 SAT INVOICE            UPDATE    ALLOWED                                                                          
+       491 SARAH_ADMIN  2026-12-12 16:07 2026-12-12 SAT APP_CONFIG         CONFIG    ALLOWED  Test date switched off                                                  
+       490 SARAH_ADMIN  2026-12-12 16:07 2026-12-19 SAT PAYMENT            INSERT    DENIED   Invoice 1 would be overpaid                                             
+       489 SARAH_ADMIN  2026-12-12 16:07 2026-12-19 SAT APP_CONFIG         CONFIG    ALLOWED  Test date 2026-12-19                                                    
+
+12 rows selected. 
+
+2. Allowed and denied, per user and table
+
+DB_USER      TABLE_NAME            ALLOWED     DENIED
+------------ ------------------ ---------- ----------
+SARAH_ADMIN  SITE                        8         20
+SARAH_ADMIN  PAYMENT                    70          8
+SARAH_ADMIN  TARIFF                      4          4
+EVC_CLERK    DRIVER_SITE                 0          2
+EVC_CLERK    INVOICE                     2          1
+SARAH_ADMIN  APP_CONFIG                 94          0
+SARAH_ADMIN  INVOICE                    81          0
+SARAH_ADMIN  CHARGING_SESSION           54          0
+SARAH_ADMIN  STATION                    46          0
+SARAH_ADMIN  MAINTENANCE_TICKET         24          0
+SARAH_ADMIN  DRIVER_SITE                23          0
+EVC_CHANNEL  CHARGING_SESSION            6          0
+EVC_CHANNEL  INVOICE                     6          0
+EVC_CHANNEL  STATION                     6          0
+SARAH_ADMIN  DRIVER                      5          0
+EVC_CHANNEL  PAYMENT                     3          0
+EVC_CHANNEL  DRIVER_SITE                 3          0
+
+17 rows selected. 
+
+3. Who switched the test date on or off?
+
+DB_USER      LOGGED_AT           MESSAGE                                                                 
+------------ ------------------- ------------------------------------------------------------------------
+SARAH_ADMIN  2026-12-12 16:07:07 Test date switched off                                                  
+SARAH_ADMIN  2026-12-12 16:07:07 Test date 2026-12-19                                                    
+SARAH_ADMIN  2026-12-12 16:07:07 Test date 2026-12-25                                                    
+SARAH_ADMIN  2026-12-12 16:07:07 Test date 2027-01-02                                                    
+SARAH_ADMIN  2026-12-12 16:07:07 Test date 2026-12-26                                                    
+
+5 rows selected. 
+
+4. Holidays of the upcoming month
+
+HOLIDAY_D DAY_NAME     HOLIDAY_NAME                   I
+--------- ------------ ------------------------------ -
+01-JAN-27 FRI          New Year's Day                 N
+02-JAN-27 SAT          New Year Holiday               N
+
+2 rows selected. 
+

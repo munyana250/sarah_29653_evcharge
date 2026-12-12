@@ -1,0 +1,35 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:09:29
+
+1 row selected. 
+
+
+View VW_SESSION_DETAILS created.
+
+
+View VW_MONTHLY_SITE_SUMMARY created.
+
+
+View VW_INVOICE_BALANCE created.
+
+
+View VW_ACTIVE_DRIVER created.
+
+
+View VW_STATION_STATUS created.
+
+
+VIEW_NAME                    R
+---------------------------- -
+VW_ACTIVE_DRIVER             N
+VW_INVOICE_BALANCE           Y
+VW_MONTHLY_SITE_SUMMARY      N
+VW_SESSION_DETAILS           N
+VW_STATION_STATUS            Y
+VW_UPCOMING_HOLIDAYS         Y
+
+6 rows selected. 
+

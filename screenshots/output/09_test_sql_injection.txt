@@ -1,0 +1,34 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:07:09
+
+1 row selected. 
+
+
+Function FN_COUNT_SESSIONS_UNSAFE compiled
+
+
+Function FN_COUNT_SESSIONS_SAFE compiled
+
+Normal input "web"
+  unsafe: 6   safe: 6
+Attack input: web' OR '1'='1
+  unsafe: 3395   <- returns ALL sessions: the attack worked
+  safe:   0      <- no platform has this strange name: the attack failed
+Attack that reads another table: x' MINUS SELECT 0 FROM dual UNION SELECT SUM(amount_rwf) FROM invoice WHERE '1'='1
+  unsafe: 592674   <- this is the total of all invoices: secret data was stolen
+  safe:   0
+Attack on the sort column of the real procedure prc_search_sessions
+  ORA-20101: Sort by STARTED_AT, ENERGY_KWH, DURATION_HOURS or AMOUNT_RWF only.
+
+
+PL/SQL procedure successfully completed.
+
+
+Function FN_COUNT_SESSIONS_UNSAFE dropped.
+
+
+Function FN_COUNT_SESSIONS_SAFE dropped.
+

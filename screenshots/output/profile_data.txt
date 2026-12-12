@@ -1,0 +1,51 @@
+== SIZE ==                                                    
+Rows (excluding header)                                       3395
+Columns                                                       24
+Distinct userId                                               85
+Distinct stationId                                            105
+Distinct locationId                                           25
+Distinct facilityType                                         4
+Distinct platform                                             3
+First / last session start                                    2014-11-18 15:01:17 / 2015-10-04 12:44:59
+
+== MISSING VALUES AND TEXT PROBLEMS ==                       
+Blank cells                                                   0
+Cells with leading or trailing spaces                         0
+distance stored as the text 'NA'                              1065
+  ...recoverable from another session, same driver and site   38
+Spellings of platform                                         {'android': 1155, 'ios': 2234, 'web': 6}
+
+== DUPLICATES ==                                             
+Repeated sessionId                                            0
+Rows identical apart from sessionId                           0
+
+== WRONG OR DOUBTFUL VALUES ==                               
+created with wrong century (year 0014 or 0015)                3395
+ended with wrong century (year 0014 or 0015)                  3395
+Sessions that end before they start                           0
+Sessions with 0 kWh                                           55
+  ...of which the driver still paid                           1
+Sessions longer than 24 hours                                 1
+Average power above 20 kW                                     3
+Sessions overlapping another on the same station              18
+Sessions overlapping another of the same driver               11
+Free sessions (dollars = 0) / paid sessions                   3016 / 379
+
+== DERIVED COLUMNS (do they always agree with created / ended?) ==
+startTime differs from the hour of created                    0
+endTime differs from the hour of ended                        0
+chargeTimeHrs differs from ended - created                    0
+weekday differs from created                                  0
+Mon..Sun flags differ from weekday                            0
+
+== FUNCTIONAL DEPENDENCIES (used for normalization) ==       
+userId -> platform                                            holds
+userId -> managerVehicle                                      holds
+userId -> reportedZip                                         holds
+userId -> distance                                            does NOT hold
+stationId -> locationId                                       holds
+locationId -> facilityType                                    holds
+(userId, locationId) -> distance, ignoring 'NA'               holds
+Distinct (driver, site) pairs                                 156
+  ...with no distance in any session                          45
+Drivers who use more than one site                            34

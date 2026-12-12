@@ -1,0 +1,23 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:07:03
+
+1 row selected. 
+
+
+Table TMP_SPEED dropped.
+
+
+Table TMP_SPEED created.
+
+Row by row   : 200 ms for 33,950 rows
+Bulk (by 100): 20 ms for 33,950 rows
+
+
+PL/SQL procedure successfully completed.
+
+
+Table TMP_SPEED dropped.
+

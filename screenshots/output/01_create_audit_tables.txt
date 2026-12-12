@@ -1,0 +1,28 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:11
+
+1 row selected. 
+
+
+Trigger TRG_HOLIDAYS_DAY_RULE dropped.
+
+
+Table HOLIDAYS created.
+
+
+Table AUDIT_LOG created.
+
+
+Index IDX_AUDIT_LOG_RESULT_LOGGED_AT created.
+
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+AUDIT_LOG
+HOLIDAYS
+
+2 rows selected. 
+

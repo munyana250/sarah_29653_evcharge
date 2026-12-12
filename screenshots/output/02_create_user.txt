@@ -1,0 +1,12 @@
+
+Session altered.
+
+
+Grant succeeded.
+
+
+USERNAME	ACCOUNT_STATUS			 GRANTED_ROLE
+--------------- -------------------------------- ---------------
+SARAH_ADMIN	OPEN				 DBA
+SARAH_ADMIN	OPEN				 PDB_DBA
+

@@ -1,0 +1,91 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:05:15
+
+1 row selected. 
+
+
+Index IDX_SITE_FACILITY_TYPE_ID created.
+
+
+Index IDX_STATION_SITE_ID created.
+
+
+Index IDX_DRIVER_PLATFORM_ID created.
+
+
+Index IDX_DRIVER_SITE_SITE_ID created.
+
+
+Index IDX_INVOICE_TARIFF_ID created.
+
+
+Index IDX_PAYMENT_INVOICE_ID created.
+
+
+Index IDX_MAINTENANCE_TICKET_STATION_ID created.
+
+
+Index IDX_MAINTENANCE_TICKET_EMPLOYEE_ID created.
+
+
+Index IDX_CHARGING_SESSION_DRIVER_START created.
+
+
+Index IDX_CHARGING_SESSION_STATION_START created.
+
+
+Index IDX_INVOICE_STATUS_DUE_DATE created.
+
+
+INDEX IDX_SESSION_OPEN_STATION created.
+
+
+INDEX IDX_SESSION_OPEN_DRIVER created.
+
+
+INDEX_NAME                           TABLE_NAME           UNIQUENES INDEX_TYPE             TABLESPACE_NAM
+------------------------------------ -------------------- --------- ---------------------- --------------
+PK_APP_CONFIG                        APP_CONFIG           UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_AUDIT_LOG_RESULT_LOGGED_AT       AUDIT_LOG            NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_AUDIT_LOG                         AUDIT_LOG            UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_CHARGING_SESSION_DRIVER_START    CHARGING_SESSION     NONUNIQUE NORMAL                 EVCHARGE_IDX  
+IDX_CHARGING_SESSION_STATION_START   CHARGING_SESSION     NONUNIQUE NORMAL                 EVCHARGE_IDX  
+IDX_SESSION_OPEN_DRIVER              CHARGING_SESSION     UNIQUE    FUNCTION-BASED NORMAL  EVCHARGE_IDX  
+IDX_SESSION_OPEN_STATION             CHARGING_SESSION     UNIQUE    FUNCTION-BASED NORMAL  EVCHARGE_IDX  
+PK_CHARGING_SESSION                  CHARGING_SESSION     UNIQUE    NORMAL                 EVCHARGE_IDX  
+PK_CLEANING_LOG                      CLEANING_LOG         UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_DRIVER_PLATFORM_ID               DRIVER               NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_DRIVER                            DRIVER               UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_DRIVER_SITE_SITE_ID              DRIVER_SITE          NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_DRIVER_SITE                       DRIVER_SITE          UNIQUE    NORMAL                 EVCHARGE_IDX  
+PK_EMPLOYEE                          EMPLOYEE             UNIQUE    NORMAL                 EVCHARGE_IDX  
+UQ_EMPLOYEE_DB_USERNAME              EMPLOYEE             UNIQUE    NORMAL                 EVCHARGE_IDX  
+PK_FACILITY_TYPE                     FACILITY_TYPE        UNIQUE    NORMAL                 EVCHARGE_IDX  
+UQ_FACILITY_TYPE_TYPE_NAME           FACILITY_TYPE        UNIQUE    NORMAL                 EVCHARGE_IDX  
+PK_HOLIDAYS                          HOLIDAYS             UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_INVOICE_STATUS_DUE_DATE          INVOICE              NONUNIQUE NORMAL                 EVCHARGE_IDX  
+IDX_INVOICE_TARIFF_ID                INVOICE              NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_INVOICE                           INVOICE              UNIQUE    NORMAL                 EVCHARGE_IDX  
+UQ_INVOICE_SESSION_ID                INVOICE              UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_MAINTENANCE_TICKET_EMPLOYEE_ID   MAINTENANCE_TICKET   NONUNIQUE NORMAL                 EVCHARGE_IDX  
+IDX_MAINTENANCE_TICKET_STATION_ID    MAINTENANCE_TICKET   NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_MAINTENANCE_TICKET                MAINTENANCE_TICKET   UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_PAYMENT_INVOICE_ID               PAYMENT              NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_PAYMENT                           PAYMENT              UNIQUE    NORMAL                 EVCHARGE_IDX  
+UQ_PAYMENT_PROVIDER_REF              PAYMENT              UNIQUE    NORMAL                 EVCHARGE_IDX  
+PK_PLATFORM                          PLATFORM             UNIQUE    NORMAL                 EVCHARGE_IDX  
+UQ_PLATFORM_PLATFORM_NAME            PLATFORM             UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_SITE_FACILITY_TYPE_ID            SITE                 NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_SITE                              SITE                 UNIQUE    NORMAL                 EVCHARGE_IDX  
+UQ_SITE_SITE_NAME                    SITE                 UNIQUE    NORMAL                 EVCHARGE_IDX  
+IDX_STATION_SITE_ID                  STATION              NONUNIQUE NORMAL                 EVCHARGE_IDX  
+PK_STATION                           STATION              UNIQUE    NORMAL                 EVCHARGE_IDX  
+PK_TARIFF                            TARIFF               UNIQUE    NORMAL                 EVCHARGE_IDX  
+UQ_TARIFF_BAND_FROM                  TARIFF               UNIQUE    NORMAL                 EVCHARGE_IDX  
+PK_TEST_RESULT                       TEST_RESULT          UNIQUE    NORMAL                 EVCHARGE_IDX  
+
+38 rows selected. 
+

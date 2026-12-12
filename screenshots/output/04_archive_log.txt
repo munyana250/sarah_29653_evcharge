@@ -1,0 +1,11 @@
+
+NAME	  LOG_MODE     CDB
+--------- ------------ ---
+FREE	  ARCHIVELOG   YES
+
+Database log mode	       Archive Mode
+Automatic archival	       Enabled
+Archive destination	       /opt/oracle/product/26ai/dbhomeFree/dbs/arch
+Oldest online log sequence     1
+Next log sequence to archive   1
+Current log sequence	       1

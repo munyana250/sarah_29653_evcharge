@@ -1,0 +1,32 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    EVC_CHANNEL    2026-12-12 14:07:14
+
+1 row selected. 
+
+Session closed. Cost: 3125 RWF
+Paid. Balance: 0 RWF
+
+
+PL/SQL procedure successfully completed.
+
+The channel account still cannot read tables or run back-office work (both must fail)
+
+Error starting at line : 23 File @ file:/Users/mac/Projects/sarah_29653_evcharge/tests/10_test_self_service.sql
+In command -
+SELECT COUNT(*) FROM sarah_admin.invoice
+Error at Command Line : 23 Column : 34 File @ file:/Users/mac/Projects/sarah_29653_evcharge/tests/10_test_self_service.sql
+Error report -
+SQL Error: ORA-00942: table or view "SARAH_ADMIN"."INVOICE" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+DECLARE v_rows PLS_INTEGER; BEGIN sarah_admin.pkg_charging.prc_mark_overdue(NULL, v_rows); END;
+                                  *
+ERROR at line 1:
+ORA-06550: line 1, column 35:
+PLS-00201: identifier 'SARAH_ADMIN.PKG_CHARGING' must be declared
+ORA-06550: line 1, column 35:
+PL/SQL: Statement ignored
+Help: https://docs.oracle.com/error-help/db/ora-06550/
+

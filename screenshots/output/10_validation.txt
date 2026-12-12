@@ -1,0 +1,73 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:07:21
+
+1 row selected. 
+
+1. Row counts: staging against the final tables (difference must be 0)
+
+ENTITY           IN_STAGING   IN_TABLE DIFFERENCE
+---------------- ---------- ---------- ----------
+CHARGING_SESSION       3395       3395          0
+DRIVER                   85         85          0
+STATION                 105        105          0
+SITE                     25         25          0
+PLATFORM                  3          3          0
+DRIVER_SITE             156        156          0
+
+6 rows selected. 
+
+2. Totals: no energy or money was lost (differences must be 0)
+
+KWH_DIFFERENCE USD_DIFFERENCE
+-------------- --------------
+             0              0
+
+1 row selected. 
+
+3. Dropped columns really were derived: rows where the raw value disagrees (must be 0)
+
+WRONG_HOUR WRONG_DURATION WRONG_WEEKDAY
+---------- -------------- -------------
+         0              0             0
+
+1 row selected. 
+
+4. Children without a parent (must be 0)
+
+ NO_DRIVER NO_STATION    NO_SITE NO_SESSION NO_INVOICE
+---------- ---------- ---------- ---------- ----------
+         0          0          0          0          0
+
+1 row selected. 
+
+5. Every session's (driver, site) pair exists in DRIVER_SITE (must be 0)
+
+MISSING_PAIRS
+-------------
+            0
+
+1 row selected. 
+
+6. Distances still unknown: 45 pairs, as counted in Phase II
+
+     PAIRS      KNOWN    UNKNOWN
+---------- ---------- ----------
+       156        111         45
+
+1 row selected. 
+
+7. Invoice status agrees with the payments (must be 0)
+
+WRONG_STATUS
+------------
+           0
+
+1 row selected. 
+
+8. Constraints that are not ENABLED and VALIDATED (must be no rows)
+
+0 rows selected. 
+

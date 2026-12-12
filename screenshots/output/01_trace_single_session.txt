@@ -1,0 +1,36 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 13:55:17
+
+1 row selected. 
+
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+VALUE
+----------------------------------------------------------------------------------------------------
+/opt/oracle/diag/rdbms/free/FREE/trace/FREE_ora_4353_evc_single.trc
+
+1 row selected. 
+

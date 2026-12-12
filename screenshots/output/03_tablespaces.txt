@@ -1,0 +1,18 @@
+
+Session altered.
+
+
+Tablespace created.
+
+
+Tablespace created.
+
+
+Tablespace created.
+
+
+User altered.
+
+
+User altered.
+

@@ -1,0 +1,117 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:34
+
+1 row selected. 
+
+1. JOIN + GROUP BY: which type of facility uses the most energy?
+
+FACILITY_TYPE                SESSIONS  TOTAL_KWH    AVG_KWH
+-------------------------- ---------- ---------- ----------
+Research and Development         1832      10703       5.84
+Office                            862       4830        5.6
+Manufacturing                     593       3411       5.75
+Other                             108        779       7.22
+
+4 rows selected. 
+
+2. GROUP BY + HAVING: stations with more than 100 sessions
+
+STATION_ID   SESSIONS
+---------- ----------
+    369001        334
+    474204        213
+    955429        190
+    228137        104
+
+4 rows selected. 
+
+3. Subquery: the 5 longest sessions that used more energy than the average session
+
+SESSION_ID  DRIVER_ID ENERGY_KWH      HOURS
+---------- ---------- ---------- ----------
+   4089662   10909503       7.05       11.6
+   1654818   10909503       7.23       10.5
+   3873391   10909503          7        9.8
+   2823867   85580550       6.56        9.3
+   1496170   10909503       7.01        9.2
+
+5 rows selected. 
+
+4. Correlated subquery: how many drivers have never paid?
+
+DRIVERS_NEVER_PAID
+------------------
+                31
+
+1 row selected. 
+
+5. View vw_session_details
+
+SESSION_ID PLATFORM_NAME  SITE_LABEL     FACILITY_TYPE              DURATION_HOURS ENERGY_KWH HOME_DISTANCE_KM
+---------- -------------- -------------- -------------------------- -------------- ---------- ----------------
+   7093670 ios            Site 461655    Research and Development             3.41       5.61             33.3
+   1366563 android        Site 461655    Research and Development             1.51       7.78                 
+   3075723 android        Site 461655    Research and Development             2.18       9.74                 
+   3730551 ios            Site 461655    Research and Development             3.14       9.03             33.3
+   7080329 ios            Site 461655    Research and Development             2.46       6.95             33.3
+
+5 rows selected. 
+
+6. View vw_monthly_site_summary
+
+   SITE_ID MONTH     SESSIONS    DRIVERS ENERGY_KWH BILLED_RWF
+---------- ------- ---------- ---------- ---------- ----------
+    868085 2015-09        119         13      746.2      20413
+    493904 2015-09         92          6      498.8       4178
+    493904 2015-08         85          5      470.5       6273
+    493904 2015-07         85          5      462.8       1476
+    493904 2015-05         79          3      433.3      11440
+
+5 rows selected. 
+
+7. View vw_invoice_balance is READ ONLY: this update must fail (ORA-42399)
+
+  INVOICES
+----------
+       379
+
+1 row selected. 
+
+
+Error starting at line : 34 File @ file:/Users/mac/Projects/sarah_29653_evcharge/queries/02_test_queries.sql
+In command -
+UPDATE vw_invoice_balance SET amount_rwf = 0
+Error at Command Line : 34 Column : 31 File @ file:/Users/mac/Projects/sarah_29653_evcharge/queries/02_test_queries.sql
+Error report -
+SQL Error: ORA-42399: cannot perform a DML operation on a read-only view
+Help: https://docs.oracle.com/error-help/db/ora-42399/
+8. View vw_active_driver has CHECK OPTION: this update must fail (ORA-01402)
+
+ACTIVE_DRIVERS
+--------------
+            85
+
+1 row selected. 
+
+
+Error starting at line : 37 File @ file:/Users/mac/Projects/sarah_29653_evcharge/queries/02_test_queries.sql
+In command -
+UPDATE vw_active_driver SET status = 'SUSPENDED' WHERE driver_id = 30828105
+Error at Command Line : 37 Column : 8 File @ file:/Users/mac/Projects/sarah_29653_evcharge/queries/02_test_queries.sql
+Error report -
+SQL Error: ORA-01402: view WITH CHECK OPTION where-clause violation
+Help: https://docs.oracle.com/error-help/db/ora-01402/
+9. View vw_station_status
+
+STATUS                 STATIONS OPEN_TICKETS
+-------------------- ---------- ------------
+AVAILABLE                   105            0
+
+1 row selected. 
+
+
+Rollback complete.
+

@@ -1,0 +1,100 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:05:25
+
+1 row selected. 
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+4 rows inserted.
+
+
+3 rows inserted.
+
+
+25 rows inserted.
+
+
+105 rows inserted.
+
+
+85 rows inserted.
+
+
+156 rows inserted.
+
+
+3,395 rows inserted.
+
+
+2 rows inserted.
+
+
+4 rows inserted.
+
+
+6 rows inserted.
+
+
+Commit complete.
+
+Rows loaded
+
+TABLE_NAME        ROW_COUNT
+---------------- ----------
+FACILITY_TYPE             4
+PLATFORM                  3
+SITE                     25
+STATION                 105
+DRIVER                   85
+DRIVER_SITE             156
+CHARGING_SESSION       3395
+TARIFF                    2
+EMPLOYEE                  4
+APP_CONFIG                6
+
+10 rows selected. 
+
+
+PL/SQL procedure successfully completed.
+

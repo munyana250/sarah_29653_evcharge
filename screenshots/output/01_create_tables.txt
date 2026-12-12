@@ -1,0 +1,111 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:05:08
+
+1 row selected. 
+
+
+Table PAYMENT dropped.
+
+
+Table INVOICE dropped.
+
+
+Table MAINTENANCE_TICKET dropped.
+
+
+Table CHARGING_SESSION dropped.
+
+
+Table DRIVER_SITE dropped.
+
+
+Table DRIVER dropped.
+
+
+Table STATION dropped.
+
+
+Table SITE dropped.
+
+
+Table FACILITY_TYPE dropped.
+
+
+Table PLATFORM dropped.
+
+
+Table TARIFF dropped.
+
+
+Table EMPLOYEE dropped.
+
+
+Table APP_CONFIG dropped.
+
+
+Table FACILITY_TYPE created.
+
+
+Table PLATFORM created.
+
+
+Table SITE created.
+
+
+Table STATION created.
+
+
+Table DRIVER created.
+
+
+Table DRIVER_SITE created.
+
+
+Table TARIFF created.
+
+
+Table EMPLOYEE created.
+
+
+Table APP_CONFIG created.
+
+
+Table CHARGING_SESSION created.
+
+
+Table INVOICE created.
+
+
+Table PAYMENT created.
+
+
+Table MAINTENANCE_TICKET created.
+
+
+TABLE_NAME               TABLESPACE_NAME 
+------------------------ ----------------
+APP_CONFIG               EVCHARGE_DATA   
+AUDIT_LOG                EVCHARGE_DATA   
+CHARGING_SESSION         EVCHARGE_DATA   
+CLEANING_LOG             EVCHARGE_DATA   
+DRIVER                   EVCHARGE_DATA   
+DRIVER_SITE              EVCHARGE_DATA   
+EMPLOYEE                 EVCHARGE_DATA   
+EXT_CHARGING_SESSION                     
+FACILITY_TYPE            EVCHARGE_DATA   
+HOLIDAYS                 EVCHARGE_DATA   
+INVOICE                  EVCHARGE_DATA   
+MAINTENANCE_TICKET       EVCHARGE_DATA   
+PAYMENT                  EVCHARGE_DATA   
+PLATFORM                 EVCHARGE_DATA   
+SITE                     EVCHARGE_DATA   
+STATION                  EVCHARGE_DATA   
+STG_CHARGING_SESSION     EVCHARGE_DATA   
+TARIFF                   EVCHARGE_DATA   
+TEST_RESULT              EVCHARGE_DATA   
+
+19 rows selected. 
+

@@ -1,0 +1,18 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:44
+
+1 row selected. 
+
+
+STATION_ID PASSED_KWH FIRST_PAS DAYS_SINCE_LAST_STEP
+---------- ---------- --------- --------------------
+    369001          0 07-MAR-15                     
+    369001        500 14-MAY-15                   68
+    369001       1000 09-JUL-15                   56
+    369001       1500 28-AUG-15                   50
+
+4 rows selected. 
+

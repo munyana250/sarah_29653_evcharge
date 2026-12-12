@@ -1,0 +1,25 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:07:06
+
+1 row selected. 
+
+INSERT on Wednesday 16 December 2026                   ORA-20100: Employees cannot INSERT on SITE today, Wednesday 16 December 2026, because it is a weekday. Changes are allowed on weekends that are not holidays.
+UPDATE on Wednesday 16 December 2026                   ORA-20100: Employees cannot UPDATE on TARIFF today, Wednesday 16 December 2026, because it is a weekday. Changes are allowed on weekends that are not holidays.
+DELETE on Wednesday 16 December 2026                   ORA-20100: Employees cannot DELETE on PAYMENT today, Wednesday 16 December 2026, because it is a weekday. Changes are allowed on weekends that are not holidays.
+INSERT on Friday (last weekday)                        ORA-20100: Employees cannot INSERT on SITE today, Friday 18 December 2026, because it is a weekday. Changes are allowed on weekends that are not holidays.
+INSERT on Saturday, not a holiday                      allowed
+INSERT on Sunday, not a holiday                        allowed
+INSERT on Saturday 26 December, Boxing Day             ORA-20100: Employees cannot INSERT on SITE today, Saturday 26 December 2026, because it is a public holiday. Changes are allowed on weekends that are not holidays.
+INSERT on Saturday 2 January 2027, holiday (new year)  ORA-20100: Employees cannot INSERT on SITE today, Saturday 2 January 2027, because it is a public holiday. Changes are allowed on weekends that are not holidays.
+INSERT on Friday 25 December: weekday AND holiday      ORA-20100: Employees cannot INSERT on SITE today, Friday 25 December 2026, because it is a public holiday. Changes are allowed on weekends that are not holidays.
+
+
+PL/SQL procedure successfully completed.
+
+The test date must be off now (expected: no rows)
+
+0 rows selected. 
+

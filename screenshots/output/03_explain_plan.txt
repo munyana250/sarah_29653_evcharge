@@ -1,0 +1,65 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:37
+
+1 row selected. 
+
+===== BEFORE: index hidden =====
+
+Index IDX_CHARGING_SESSION_DRIVER_START altered.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3661253547
+ 
+-------------------------------------------------------------------
+| Id  | Operation         | Name             | Rows  | Cost (%CPU)|
+-------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                  |     5 |     9   (0)|
+|*  1 |  TABLE ACCESS FULL| CHARGING_SESSION |     5 |     9   (0)|
+-------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter("DRIVER_ID"=30828105 AND "STARTED_AT">=TO_DATE(' 
+              2015-06-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND 
+              "STARTED_AT"<TO_DATE(' 2015-07-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+
+15 rows selected. 
+
+===== AFTER: index visible =====
+
+Index IDX_CHARGING_SESSION_DRIVER_START altered.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 4019506677
+ 
+------------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name                              | Rows  | Cost (%CPU)|
+------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                                   |     5 |     3   (0)|
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| CHARGING_SESSION                  |     5 |     3   (0)|
+|*  2 |   INDEX RANGE SCAN                  | IDX_CHARGING_SESSION_DRIVER_START |     5 |     2   (0)|
+------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("DRIVER_ID"=30828105 AND "STARTED_AT">=TO_DATE(' 2015-06-01 00:00:00', 
+              'syyyy-mm-dd hh24:mi:ss') AND "STARTED_AT"<TO_DATE(' 2015-07-01 00:00:00', 'syyyy-mm-dd 
+              hh24:mi:ss'))
+
+16 rows selected. 
+

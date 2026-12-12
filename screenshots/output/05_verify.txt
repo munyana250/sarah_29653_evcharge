@@ -1,0 +1,61 @@
+WARNING: Final field fd in class java.lang.ProcessBuilder$RedirectPipeImpl has been mutated reflectively by class org.jline.terminal.impl.exec.ExecTerminalProvider$ReflectionRedirectPipeCreator in unnamed module @18e8568 (file:/opt/homebrew/Caskroom/sqlcl/26.3.2.330.1443/sqlcl/lib/jline-terminal.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+
+[1mPDB[m                            [1mDB_USER[m        [1mRUN_AT[m                 
+______________________________ ______________ ______________________ 
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 13:29:22    
+
+1 row selected. 
+
+1. Who and where am I?
+
+[1mPDB_NAME[m                       [1mCONNECTED_USER[m    [1mRUN_AT[m              
+______________________________ _________________ ___________________ 
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN       2026-12-12 13:29    
+
+1 row selected. 
+
+2. The PDB exists and is open
+
+[1mNAME[m                           [1mOPEN_MODE[m     
+______________________________ _____________ 
+WED_29653_SARAH_EVCHARGE_DB    READ WRITE    
+
+1 row selected. 
+
+3. Default and temporary tablespaces of the admin user
+
+[1mUSERNAME[m       [1mDEFAULT_TABLESPACE[m    [1mTEMPORARY_TABLESPACE[m    
+______________ _____________________ _______________________ 
+SARAH_ADMIN    EVCHARGE_DATA         EVCHARGE_TEMP           
+
+1 row selected. 
+
+4. Size, autoextend and maximum size of each tablespace
+
+[1mTABLESPACE_NAME[m       [1mSIZE_MB[m [1mAUTOEXTENSIBLE[m       [1mNEXT_MB[m    [1mMAX_MB[m 
+__________________ __________ _________________ __________ _________ 
+EVCHARGE_DATA             100 YES                       10      1024 
+EVCHARGE_IDX               50 YES                       10       500 
+EVCHARGE_TEMP              50 YES                       10       500 
+
+3 rows selected. 
+
+5. Quotas (-1 means unlimited)
+
+[1mTABLESPACE_NAME[m    [1mUSERNAME[m          [1mMAX_BYTES[m 
+__________________ ______________ ____________ 
+EVCHARGE_IDX       SARAH_ADMIN              -1 
+EVCHARGE_DATA      SARAH_ADMIN              -1 
+
+2 rows selected. 
+
+6. Archive log mode
+
+[1mLOG_MODE[m      
+_____________ 
+ARCHIVELOG    
+
+1 row selected. 
+

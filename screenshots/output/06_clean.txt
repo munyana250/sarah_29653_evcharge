@@ -1,0 +1,31 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:05:23
+
+1 row selected. 
+
+
+PL/SQL procedure successfully completed.
+
+
+   STEP_NO STEP_NAME                                            ROWS_CHANGED
+---------- ---------------------------------------------------- ------------
+         1 Trim spaces                                                     0
+         2 Merge spelling variants of platform (lower case)                0
+         3 Distance NA changed to NULL                                  1065
+         4 Fix century in created (0014 to 2014)                        3395
+         5 Fix century in ended (0014 to 2014)                          3395
+         6 Remove duplicate sessions                                       0
+
+6 rows selected. 
+
+Values that still cannot be converted (expected: 0 in every column)
+
+BAD_CREATED  BAD_ENDED    BAD_KWH BAD_DOLLARS BAD_DISTANCE
+----------- ---------- ---------- ----------- ------------
+          0          0          0           0            0
+
+1 row selected. 
+

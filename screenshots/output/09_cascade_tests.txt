@@ -1,0 +1,132 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:05:33
+
+1 row selected. 
+
+===== 1. ON DELETE CASCADE: DRIVER to DRIVER_SITE =====
+
+1 row inserted.
+
+
+2 rows inserted.
+
+
+CHILD_ROWS_BEFORE
+-----------------
+                2
+
+1 row selected. 
+
+
+1 row deleted.
+
+The two child rows were deleted with the parent (expected 0):
+
+CHILD_ROWS_AFTER
+----------------
+               0
+
+1 row selected. 
+
+===== 2. ON DELETE SET NULL: EMPLOYEE to MAINTENANCE_TICKET =====
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+ TICKET_ID EMPLOYEE_ID
+---------- -----------
+ 999999001      999901
+
+1 row selected. 
+
+
+1 row deleted.
+
+The ticket is still there, but employee_id is now empty:
+
+ TICKET_ID EMPLOYEE_ID
+---------- -----------
+ 999999001            
+
+1 row selected. 
+
+===== 3. NO ACTION: DRIVER to CHARGING_SESSION =====
+Driver 30828105 has charging history, so this delete must fail with ORA-02292:
+
+Error starting at line : 29 File @ /Users/mac/Projects/sarah_29653_evcharge/database/tests/09_cascade_tests.sql
+In command -
+DELETE FROM driver WHERE driver_id = 30828105
+Error report -
+ORA-02292: integrity constraint (SARAH_ADMIN.FK_CHARGING_SESSION_DRIVER) violated - child record found
+Help: https://docs.oracle.com/error-help/db/ora-02292/
+
+SESSIONS_STILL_THERE
+--------------------
+                  48
+
+1 row selected. 
+
+The failed delete also kept the driver_site rows: a statement works completely or not at all.
+
+DRIVER_SITE_ROWS
+----------------
+               5
+
+1 row selected. 
+
+===== 4. Changing a key without ON UPDATE CASCADE =====
+
+1 row inserted.
+
+
+48 rows updated.
+
+
+5 rows updated.
+
+
+1 row deleted.
+
+
+SESSIONS_UNDER_NEW_KEY
+----------------------
+                    48
+
+1 row selected. 
+
+
+Rollback complete.
+
+After ROLLBACK everything is as before:
+
+   DRIVERS
+----------
+        85
+
+1 row selected. 
+
+===== Delete rule of every foreign key =====
+
+CONSTRAINT_NAME                    CHILD                PARENT               DELETE_RU
+---------------------------------- -------------------- -------------------- ---------
+FK_DRIVER_SITE_DRIVER              DRIVER_SITE          DRIVER               CASCADE  
+FK_DRIVER_SITE_SITE                DRIVER_SITE          SITE                 CASCADE  
+FK_CHARGING_SESSION_DRIVER         CHARGING_SESSION     DRIVER               NO ACTION
+FK_CHARGING_SESSION_STATION        CHARGING_SESSION     STATION              NO ACTION
+FK_DRIVER_PLATFORM                 DRIVER               PLATFORM             NO ACTION
+FK_INVOICE_CHARGING_SESSION        INVOICE              CHARGING_SESSION     NO ACTION
+FK_INVOICE_TARIFF                  INVOICE              TARIFF               NO ACTION
+FK_MAINTENANCE_TICKET_STATION      MAINTENANCE_TICKET   STATION              NO ACTION
+FK_PAYMENT_INVOICE                 PAYMENT              INVOICE              NO ACTION
+FK_SITE_FACILITY_TYPE              SITE                 FACILITY_TYPE        NO ACTION
+FK_STATION_SITE                    STATION              SITE                 NO ACTION
+FK_MAINTENANCE_TICKET_EMPLOYEE     MAINTENANCE_TICKET   EMPLOYEE             SET NULL 
+
+12 rows selected. 
+

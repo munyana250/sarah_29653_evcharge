@@ -1,0 +1,16 @@
+PASS  Employee desk / Dashboard opens
+PASS  Employee desk / Charge opens
+PASS  Employee desk / Payments opens
+PASS  Employee desk / Search opens
+PASS  Employee desk / Stations opens
+PASS  Driver self-service / Charge opens
+PASS  Driver self-service / Payments opens
+PASS  Driver self-service / Stations opens
+PASS  Analyst / Dashboard opens
+PASS  Analyst / Audit log opens
+PASS  Analyst / Stations opens
+PASS  Employee on a Wednesday is refused: ORA-20100: Employees cannot INSERT on DRIVER_SITE today, Wednesday 16 December 2026, because it is a weekday. Changes are allowed on weekends that are not holidays.
+PASS  SQL injection in the search box finds 0 sessions
+PASS  Driver on a Wednesday: Session 10000060 is open at station 129465.
+PASS  Driver stops: Session closed. Cost: 2,500 RWF, invoice 5562.
+PASS  Driver pays 1,000 RWF: Recorded. Balance still to pay: 1,500 RWF.

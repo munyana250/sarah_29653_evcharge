@@ -1,0 +1,24 @@
+# secrets: never commit
+.env
+*.env
+!.env.example
+wallet/
+*.wallet
+cwallet.sso
+ewallet.p12
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# os / editor
+.DS_Store
+.vscode/
+.claude/
+
+# local working notes that contain the lab password
+CLAUDE.md
+# course briefs: the lecturer's documents, kept locally
+briefs/

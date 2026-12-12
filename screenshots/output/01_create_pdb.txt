@@ -1,0 +1,16 @@
+
+Pluggable database created.
+
+
+Pluggable database altered.
+
+
+Pluggable database altered.
+
+
+NAME				 OPEN_MODE
+-------------------------------- ----------
+PDB$SEED			 READ ONLY
+FREEPDB1			 READ WRITE
+WED_29653_SARAH_EVCHARGE_DB	 READ WRITE
+

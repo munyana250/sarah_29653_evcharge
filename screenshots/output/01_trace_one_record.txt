@@ -1,0 +1,36 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:32
+
+1 row selected. 
+
+The raw row in staging
+
+SESSIONID  KWHTOTAL                                           CREATED              PLATFORM DISTANCE   USERID     STATIONI LOCATION
+---------- -------------------------------------------------- -------------------- -------- ---------- ---------- -------- --------
+7093670    5.61                                               2014-11-18 15:01:17  ios      20.695727  30828105   632920   461655  
+
+1 row selected. 
+
+The same record, rebuilt from seven tables
+
+SESSION_ID ENERGY_KWH STARTED_AT          PLATFORM_NAME  DISTANCE_MILES  DRIVER_ID STATION_ID    SITE_ID FACILITY_TYPE            
+---------- ---------- ------------------- -------------- -------------- ---------- ---------- ---------- -------------------------
+   7093670       5.61 2014-11-18 15:01:17 ios                 20.695727   30828105     632920     461655 Research and Development 
+
+1 row selected. 
+
+Why DRIVER_SITE is needed: the same driver has a different distance at each site
+
+ DRIVER_ID    SITE_ID DISTANCE_MILES
+---------- ---------- --------------
+  30828105     202527     20.2365124
+  30828105     461655      20.695727
+  30828105     566549     20.5987886
+  30828105     928191     20.8336778
+  30828105     976902     20.7814802
+
+5 rows selected. 
+

@@ -1,0 +1,33 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:19
+
+1 row selected. 
+
+
+Procedure PRC_LOG_AUDIT compiled
+
+
+Procedure PRC_ENFORCE_DAY_RULE compiled
+
+
+Procedure PRC_SET_TEST_DATE compiled
+
+
+1 row merged.
+
+
+Commit complete.
+
+
+0 rows selected. 
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE            
+-------------------------------------------------------------------------------------------------------------------------------- -----------------------
+PRC_SEARCH_SESSIONS                                                                                                              PROCEDURE              
+
+1 row selected. 
+

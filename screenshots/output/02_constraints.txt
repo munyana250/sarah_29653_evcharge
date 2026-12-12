@@ -1,0 +1,177 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:05:11
+
+1 row selected. 
+
+
+Table FACILITY_TYPE altered.
+
+
+Table PLATFORM altered.
+
+
+Table SITE altered.
+
+
+Table STATION altered.
+
+
+Table DRIVER altered.
+
+
+Table DRIVER_SITE altered.
+
+
+Table TARIFF altered.
+
+
+Table EMPLOYEE altered.
+
+
+Table APP_CONFIG altered.
+
+
+Table CHARGING_SESSION altered.
+
+
+Table INVOICE altered.
+
+
+Table PAYMENT altered.
+
+
+Table MAINTENANCE_TICKET altered.
+
+
+Table FACILITY_TYPE altered.
+
+
+Table PLATFORM altered.
+
+
+Table SITE altered.
+
+
+Table TARIFF altered.
+
+
+Table EMPLOYEE altered.
+
+
+Table INVOICE altered.
+
+
+Table PAYMENT altered.
+
+
+Table PLATFORM altered.
+
+
+Table STATION altered.
+
+
+Table DRIVER altered.
+
+
+Table DRIVER altered.
+
+
+Table DRIVER altered.
+
+
+Table TARIFF altered.
+
+
+Table EMPLOYEE altered.
+
+
+Table INVOICE altered.
+
+
+Table PAYMENT altered.
+
+
+Table PAYMENT altered.
+
+
+Table DRIVER_SITE altered.
+
+
+Table TARIFF altered.
+
+
+Table TARIFF altered.
+
+
+Table CHARGING_SESSION altered.
+
+
+Table CHARGING_SESSION altered.
+
+
+Table CHARGING_SESSION altered.
+
+
+Table CHARGING_SESSION altered.
+
+
+Table INVOICE altered.
+
+
+Table INVOICE altered.
+
+
+Table INVOICE altered.
+
+
+Table INVOICE altered.
+
+
+Table PAYMENT altered.
+
+
+Table MAINTENANCE_TICKET altered.
+
+
+Table SITE altered.
+
+
+Table STATION altered.
+
+
+Table DRIVER altered.
+
+
+Table DRIVER_SITE altered.
+
+
+Table DRIVER_SITE altered.
+
+
+Table CHARGING_SESSION altered.
+
+
+Table CHARGING_SESSION altered.
+
+
+Table INVOICE altered.
+
+
+Table INVOICE altered.
+
+
+Table PAYMENT altered.
+
+
+Table MAINTENANCE_TICKET altered.
+
+
+Table MAINTENANCE_TICKET altered.
+
+Constraints that are not enabled and validated (expected: no rows)
+
+0 rows selected. 
+

@@ -1,0 +1,27 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:58
+
+1 row selected. 
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+Calling a PRIVATE subprogram from outside must fail (PLS-00302):
+BEGIN pkg_charging.prc_check_period(SYSDATE, SYSDATE + 1); END;
+                   *
+ERROR at line 1:
+ORA-06550: line 1, column 20:
+PLS-00302: component 'PRC_CHECK_PERIOD' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+Help: https://docs.oracle.com/error-help/db/ora-06550/
+
