@@ -19,4 +19,3 @@ Last full rebuild: 2026-12-12 with `scripts/run_all.sh`. Every script behaved as
 - 2027 holidays are not official yet. Check https://www.gov.rw/holidays.
 - Tariffs (250 and 300 RWF), peak hours and 14 days to pay are project assumptions. Change them if you know better values.
 - Exchange rate: compare with https://www.bnr.rw.
-- The Phase I brief bans generative AI. The student reported on 2026-12-12 that the instructor approved it for all phases. Keep the written approval.
