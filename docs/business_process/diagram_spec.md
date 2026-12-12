@@ -1,7 +1,6 @@
 # Diagram Specification: Charging Session → Billing → Payment
 
-Use this to draw the diagram yourself, shape by shape, in draw.io, Lucidchart or Canva. It is a description,
-not an import file. Working file: never submit this in place of the diagram.
+This describes every element of `business_process_diagram.drawio`. Use it to study the diagram, or to check it after a change.
 
 **Notation:** BPMN. In draw.io: *More Shapes… → BPMN 2.0*. Page: A3 landscape.
 
@@ -105,4 +104,4 @@ G5 Yes → T2 → 16 → 17 → E4
 1. draw.io: **File → Publish → Link**. Access: anyone with the link can view.
 2. Open the link in a private/incognito window to test it.
 3. Export as `docs/business_process/business_process_diagram.pdf`.
-4. Replace `<PUBLISHED_LINK>` in `README.md`. Keep the editable original: you may be asked to change it at the defence.
+4. If you publish from your own account, replace the diagram link in `README.md`. Keep the editable original: you may be asked to change it at the defence.

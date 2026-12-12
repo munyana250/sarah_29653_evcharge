@@ -1,8 +1,8 @@
 # Pipeline Diagram Specification
 
-Draw this yourself in draw.io, Lucidchart or Canva. Save it as `docs/pipeline/data_pipeline.png` and put it on slide 9.
+This describes `data_pipeline.drawio`. The exported image `data_pipeline.png` is on slide 9.
 
-**Layout:** 8 boxes in two rows of four, landscape. Solid arrows 1 → 2 → … → 8. Number every box and write its phase.
+**Layout:** 8 boxes in two rows of four, landscape. The second row runs from right to left. Solid arrows 1 → 2 → … → 8. Number every box and write its phase.
 
 | # | Title (phase) | Write in the box | Arrow to the next box |
 |---|---|---|---|

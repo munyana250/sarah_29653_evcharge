@@ -35,13 +35,13 @@ holidays) come from the system design. The raw file is never edited. Invoices an
 
 | Phase | Goal | Status |
 |---|---|---|
-| [I](#phase-i--business-process-modeling) | Understand the business process | Diagram to be added |
+| [I](#phase-i--business-process-modeling) | Understand the business process | Complete |
 | [II](#phase-ii--data-sourcing-and-normalization) | Turn the raw data into a 3NF design | Complete |
 | [III](#phase-iii--database-creation) | Create the Oracle PDB | Scripts complete, screenshots to be added |
 | [IV](#phase-iv--tables-and-data-loading) | Build the tables and load the data | Scripts complete, screenshots to be added |
 | [V](#phase-v--plsql-development) | Write the business logic | Code complete, screenshots to be added |
 | [VI](#phase-vi--triggers-auditing-and-security) | Protect and audit the data | Code complete, screenshots and feedback to be added |
-| [VII](#phase-vii--innovation-and-presentation) | Connect an app and present the system | App complete, pipeline diagram to be added |
+| [VII](#phase-vii--innovation-and-presentation) | Connect an app and present the system | App, diagram and slides complete |
 
 ### Phase I – Business Process Modeling
 
@@ -51,8 +51,8 @@ records the session, the energy is priced and invoiced, and the payment is recor
 | Deliverable | Where |
 |---|---|
 | Modeling tool | draw.io (diagrams.net) |
-| Published diagram | <PUBLISHED_LINK> |
-| Diagram (PDF) | `docs/business_process/business_process_diagram.pdf` (to be added) |
+| Published diagram | [Open the diagram](https://viewer.diagrams.net/?nav=1&title=business_process_diagram#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fmunyana250%2Fsarah_29653_evcharge%2Fmain%2Fdocs%2Fbusiness_process%2Fbusiness_process_diagram.drawio) |
+| Diagram | [PDF](docs/business_process/business_process_diagram.pdf), [draw.io file](docs/business_process/business_process_diagram.drawio) |
 | One-page explanation | [business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf) |
 
 ### Phase II – Data Sourcing and Normalization
@@ -121,7 +121,7 @@ Employees cannot change data on weekdays or public holidays. Every attempt is sa
 | Deliverable | Where |
 |---|---|
 | Web app connected to the PDB | [innovation/](innovation/README.md) |
-| Pipeline diagram | `docs/pipeline/data_pipeline.png` (to be added) |
+| Pipeline diagram | [data_pipeline.png](docs/pipeline/data_pipeline.png), [draw.io file](docs/pipeline/data_pipeline.drawio) |
 | Presentation, 10 slides | [docs/presentation/](docs/presentation/) |
 | Live demo script | [demo_script.md](docs/demo_script.md) |
 
@@ -185,7 +185,7 @@ still decide. Start it with `.venv/bin/streamlit run innovation/app.py --server.
 
 ## Data pipeline, challenges and future work
 
-Diagram: `docs/pipeline/data_pipeline.png` (to be added; drawn from [pipeline_spec.md](docs/pipeline/pipeline_spec.md)).
+![Data pipeline](docs/pipeline/data_pipeline.png)
 
 ### Challenges
 <!-- STUDENT: write this section in your own words. Real problems from this project that you can use:
