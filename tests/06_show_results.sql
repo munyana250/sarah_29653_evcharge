@@ -17,7 +17,7 @@ COLUMN test_id FORMAT 999999
 SELECT test_id, subprogram, category, description, expected, actual, outcome FROM test_result ORDER BY test_id;
 SELECT outcome, COUNT(*) AS tests FROM test_result GROUP BY outcome;
 
-PROMPT Tests per script part. A script that stops early would show fewer tests here (expected: 21, 21, 16, 22)
+PROMPT Tests per script part. A script that stops early would show fewer tests here (expected: 21, 23, 16, 21)
 SELECT CASE WHEN subprogram LIKE 'pkg_charging%' THEN '3 package'
             WHEN category = 'ROLLBACK' AND subprogram = 'prc_end_session' THEN '3 package'
             WHEN subprogram IN ('prc_start_session','prc_end_session','prc_generate_invoice','prc_record_payment') THEN '2 procedures'

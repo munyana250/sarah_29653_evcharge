@@ -14,7 +14,10 @@ SELECT entity, in_staging, in_table, in_staging - in_table AS difference FROM (
   SELECT 'STATION', (SELECT COUNT(DISTINCT stationid)  FROM stg_charging_session), (SELECT COUNT(*) FROM station WHERE station_id < 1000000) UNION ALL
   SELECT 'SITE',    (SELECT COUNT(DISTINCT locationid) FROM stg_charging_session), (SELECT COUNT(*) FROM site    WHERE site_id    < 1000000) UNION ALL
   SELECT 'PLATFORM', (SELECT COUNT(DISTINCT platform)  FROM stg_charging_session), (SELECT COUNT(*) FROM platform) UNION ALL
-  SELECT 'DRIVER_SITE', (SELECT COUNT(*) FROM (SELECT DISTINCT userid, locationid FROM stg_charging_session)), (SELECT COUNT(*) FROM driver_site));
+  SELECT 'DRIVER_SITE', (SELECT COUNT(*) FROM (SELECT DISTINCT userid, locationid FROM stg_charging_session)), 
+         -- only pairs from the dataset: a driver who visits a new site in the app adds a pair of their own
+         (SELECT COUNT(*) FROM driver_site d WHERE EXISTS (SELECT 1 FROM stg_charging_session g
+                                                           WHERE TO_NUMBER(g.userid) = d.driver_id AND TO_NUMBER(g.locationid) = d.site_id)));
 
 PROMPT 2. Totals: no energy or money was lost (differences must be 0)
 SELECT (SELECT SUM(TO_NUMBER(kwhtotal)) FROM stg_charging_session)

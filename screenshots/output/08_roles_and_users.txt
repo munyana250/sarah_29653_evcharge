@@ -2,27 +2,9 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:06:28
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:53:26
 
 1 row selected. 
-
-
-User EVC_CLERK dropped.
-
-
-User EVC_CHANNEL dropped.
-
-
-User EVC_ANALYST dropped.
-
-
-Role EVC_EMPLOYEE_ROLE dropped.
-
-
-Role EVC_CHANNEL_ROLE dropped.
-
-
-Role EVC_ANALYST_ROLE dropped.
 
 
 Role EVC_EMPLOYEE_ROLE created.
@@ -107,6 +89,15 @@ User EVC_CHANNEL created.
 
 
 User EVC_ANALYST created.
+
+
+User EVC_CLERK altered.
+
+
+User EVC_CHANNEL altered.
+
+
+User EVC_ANALYST altered.
 
 
 Grant succeeded.

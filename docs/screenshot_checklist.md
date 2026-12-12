@@ -4,6 +4,9 @@ Each one must show your PDB name; date and time if possible. Run this first in t
 `SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, USER, SYSDATE FROM dual;`
 Save them in `screenshots/`. Text output of every script is already in `screenshots/output/`.
 
+## All phases
+- [ ] `queries/00_verify_everything.sql`: the PASS list
+
 ## Phase I
 - [ ] Finished diagram open in your draw.io account
 - [ ] Published link open in an incognito window
@@ -36,4 +39,4 @@ Save them in `screenshots/`. Text output of every script is already in `screensh
 - [ ] evc_clerk blocked from a table
 
 ## Phase VII
-- [x] Four screenshots of the app, in `innovation/screenshots/`
+- [x] Six screenshots of the app, in `innovation/screenshots/`

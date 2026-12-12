@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:07:16
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:55:20
 
 1 row selected. 
 
@@ -22,7 +22,7 @@ TEST_ID SUBPROGRAM                            CATEGORY  DESCRIPTION             
      11 fn_session_cost                       NORMAL    Dataset session: 0.58 USD to RWF                         856                                856                                                                      PASS   
      12 fn_session_cost                       EDGE      Free dataset session costs 0                             0                                  0                                                                        PASS   
      13 fn_session_cost                       NORMAL    Our session: 10 kWh at peak price 300                    3000                               3000                                                                     PASS   
-     14 fn_session_cost                       INVALID   Session still open                                       ORA-20006                          ORA-20006: Session 10000004 is still open, so it has no cost yet.        PASS   
+     14 fn_session_cost                       INVALID   Session still open                                       ORA-20006                          ORA-20006: Session 10000016 is still open, so it has no cost yet.        PASS   
      15 fn_session_cost                       INVALID   Session does not exist                                   ORA-20003                          ORA-20003: Session -1 does not exist.                                    PASS   
      16 fn_is_station_available               NORMAL    Station AVAILABLE                                        Y                                  Y                                                                        PASS   
      17 fn_is_station_available               EDGE      Station out of service                                   N                                  N                                                                        PASS   
@@ -39,7 +39,7 @@ TEST_ID SUBPROGRAM                            CATEGORY  DESCRIPTION             
      28 prc_end_session                       INVALID   Negative energy                                          ORA-20007                          ORA-20007: Energy must be between 0 and 150 kWh.                         PASS   
      29 prc_end_session                       EDGE      Just above the 150 kWh limit                             ORA-20007                          ORA-20007: Energy must be between 0 and 150 kWh.                         PASS   
      30 prc_end_session                       NORMAL    10 kWh: session, station and invoice updated             CLOSED / AVAILABLE / UNPAID        CLOSED / AVAILABLE / UNPAID                                              PASS   
-     31 prc_end_session                       INVALID   Session already closed                                   ORA-20006                          ORA-20006: Session 10000006 is already closed.                           PASS   
+     31 prc_end_session                       INVALID   Session already closed                                   ORA-20006                          ORA-20006: Session 10000018 is already closed.                           PASS   
      32 prc_end_session                       INVALID   Session does not exist                                   ORA-20003                          ORA-20003: Session -1 does not exist.                                    PASS   
      33 prc_end_session                       EDGE      0 kWh with a fault                                       0 / no invoice / OUT_OF_SERVICE /  0 / no invoice / OUT_OF_SERVICE / 1                                      PASS   
                                                                                                                  1                                                                                                                  
@@ -69,7 +69,7 @@ TEST_ID SUBPROGRAM                            CATEGORY  DESCRIPTION             
      56 pkg_charging.prc_reconcile_payments   EDGE      Second run changes nothing                               0                                  0                                                                        PASS   
      57 pkg_charging.prc_close_ticket         INVALID   Employee does not exist                                  ORA-20101                          ORA-20101: Employee -1 does not exist.                                   PASS   
      58 pkg_charging.prc_close_ticket         NORMAL    Station goes back to work                                AVAILABLE                          AVAILABLE                                                                PASS   
-     59 pkg_charging.prc_close_ticket         EDGE      Ticket already closed                                    ORA-20012                          ORA-20012: Ticket 2 does not exist or is already closed.                 PASS   
+     59 pkg_charging.prc_close_ticket         EDGE      Ticket already closed                                    ORA-20012                          ORA-20012: Ticket 5 does not exist or is already closed.                 PASS   
      60 prc_end_session                       ROLLBACK  Invoice step fails: session, ticket and station are undo session=OPEN station=IN_USE ticket session=OPEN station=IN_USE tickets=0 invoices=379                       PASS   
                                                         ne                                                       s=0 invoices=379                                                                                                   
 
@@ -106,7 +106,7 @@ PASS            81
 
 1 row selected. 
 
-Tests per script part. A script that stops early would show fewer tests here (expected: 21, 21, 16, 22)
+Tests per script part. A script that stops early would show fewer tests here (expected: 21, 23, 16, 21)
 
 PART                            TESTS
 -------------------------- ----------

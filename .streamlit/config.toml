@@ -1,0 +1,23 @@
+# Look of the web app. Streamlit reads this file when it is started from the project folder.
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#f6f7f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1c2733"
+borderColor = "#d9dee5"
+showWidgetBorder = true
+baseRadius = "6px"
+baseFontSize = 15
+
+[theme.sidebar]
+backgroundColor = "#14273a"
+secondaryBackgroundColor = "#1f374f"
+textColor = "#e8edf2"
+borderColor = "#35506b"
