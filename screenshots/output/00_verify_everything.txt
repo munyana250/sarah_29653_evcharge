@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:55:25
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:05:56
 
 1 row selected. 
 
@@ -13,7 +13,7 @@ PHASE III: DATABASE
 
 PHASE IV: TABLES AND DATA
   PASS  All 3,395 dataset sessions are loaded                     3395
-  PASS  Every constraint is ENABLED and VALIDATED                 0 problems
+  PASS  Every constraint is named, ENABLED and VALIDATED          0 problems
   PASS  No session without a driver                               0 orphans
   PASS  A negative price is refused (CHECK)                       ORA-02290: check constraint (SARAH_ADMIN.CK_TARIFF_PRICE) violated
   PASS  A driver with sessions cannot be deleted (NO ACTION)      ORA-02292: integrity constraint (SARAH_ADMIN.FK_CHARGING_SESSION_DRIVER) violated - child recor
@@ -21,7 +21,7 @@ PHASE IV: TABLES AND DATA
 PHASE V: PL/SQL
   PASS  Every object compiled                                     0 invalid
   PASS  fn_session_cost: 0.58 USD                                 856 RWF
-  PASS  prc_start_session opens a session                         session 10000024
+  PASS  prc_start_session opens a session                         session 10000097
   PASS  A second car on the same station is refused               ORA-20004: Station 129465 is not available. Please choose another station.
   PASS  prc_end_session makes an invoice                          2500 RWF for 10 kWh
   PASS  prc_record_payment returns the balance (IN OUT)           1500 RWF still to pay

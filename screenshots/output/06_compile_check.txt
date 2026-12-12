@@ -1,0 +1,112 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:06:19
+
+1 row selected. 
+
+1. Compilation errors (expected: no rows)
+
+0 rows selected. 
+
+2. Invalid objects (expected: no rows)
+
+0 rows selected. 
+
+3. Our PL/SQL objects
+
+OBJECT_TYPE    OBJECT_NAME                      STATUS  
+-------------- -------------------------------- --------
+FUNCTION       FN_ACTIVE_TARIFF                 VALID   
+FUNCTION       FN_BUSINESS_DATE                 VALID   
+FUNCTION       FN_CHECK_DAY                     VALID   
+FUNCTION       FN_CONFIG_VALUE                  VALID   
+FUNCTION       FN_INVOICE_BALANCE               VALID   
+FUNCTION       FN_IS_STATION_AVAILABLE          VALID   
+FUNCTION       FN_IS_UPCOMING_HOLIDAY           VALID   
+FUNCTION       FN_NOW                           VALID   
+FUNCTION       FN_SESSION_COST                  VALID   
+PACKAGE        PKG_CHARGING                     VALID   
+PACKAGE        PKG_ERRORS                       VALID   
+PACKAGE BODY   PKG_CHARGING                     VALID   
+PACKAGE BODY   PKG_ERRORS                       VALID   
+PROCEDURE      PRC_END_SESSION                  VALID   
+PROCEDURE      PRC_ENFORCE_DAY_RULE             VALID   
+PROCEDURE      PRC_GENERATE_INVOICE             VALID   
+PROCEDURE      PRC_LOG_AUDIT                    VALID   
+PROCEDURE      PRC_LOG_TEST                     VALID   
+PROCEDURE      PRC_RECORD_PAYMENT               VALID   
+PROCEDURE      PRC_SEARCH_SESSIONS              VALID   
+PROCEDURE      PRC_SET_TEST_DATE                VALID   
+PROCEDURE      PRC_START_SESSION                VALID   
+PROCEDURE      PRC_USE_TEST_DAY                 VALID   
+TRIGGER        TRG_CHARGING_SESSION_DAY_RULE    VALID   
+TRIGGER        TRG_DRIVER_DAY_RULE              VALID   
+TRIGGER        TRG_DRIVER_SITE_DAY_RULE         VALID   
+TRIGGER        TRG_EMPLOYEE_DAY_RULE            VALID   
+TRIGGER        TRG_FACILITY_TYPE_DAY_RULE       VALID   
+TRIGGER        TRG_HOLIDAYS_DAY_RULE            VALID   
+TRIGGER        TRG_INVOICE_DAY_RULE             VALID   
+TRIGGER        TRG_MAINTENANCE_TICKET_DAY_RULE  VALID   
+TRIGGER        TRG_PAYMENT_COMPOUND             VALID   
+TRIGGER        TRG_PLATFORM_DAY_RULE            VALID   
+TRIGGER        TRG_SITE_DAY_RULE                VALID   
+TRIGGER        TRG_STATION_DAY_RULE             VALID   
+TRIGGER        TRG_TARIFF_DAY_RULE              VALID   
+
+36 rows selected. 
+
+4. The code of prc_end_session, as stored in the database
+
+PROCEDURE prc_end_session (
+  p_session_id IN  charging_session.session_id%TYPE,
+  p_energy_kwh IN  charging_session.energy_kwh%TYPE,
+  p_fault_note IN  maintenance_ticket.fault_description%TYPE,   -- NULL when there was no fault
+  p_cost_rwf   OUT invoice.amount_rwf%TYPE,
+  p_invoice_id OUT invoice.invoice_id%TYPE
+)
+IS
+  v_session charging_session%ROWTYPE;
+  v_max_kwh charging_session.energy_kwh%TYPE := TO_NUMBER(fn_config_value('MAX_SESSION_KWH'));
+  e_not_open       EXCEPTION;
+  e_invalid_energy EXCEPTION;
+BEGIN
+  SAVEPOINT sp_end_session;
+
+  SELECT * INTO v_session FROM charging_session WHERE session_id = p_session_id FOR UPDATE;
+  IF v_session.status <> 'OPEN' THEN
+    RAISE e_not_open;
+  END IF;
+  IF p_energy_kwh IS NULL OR p_energy_kwh < 0 OR p_energy_kwh > v_max_kwh THEN
+    RAISE e_invalid_energy;
+  END IF;
+
+  UPDATE charging_session
+  SET    ended_at = fn_now, energy_kwh = p_energy_kwh, status = 'CLOSED'
+  WHERE  session_id = p_session_id;
+
+  IF p_fault_note IS NOT NULL THEN
+    INSERT INTO maintenance_ticket (station_id, fault_description, opened_at)
+    VALUES (v_session.station_id, p_fault_note, fn_now);
+  END IF;
+
+  UPDATE station
+  SET    status = CASE WHEN p_fault_note IS NULL THEN 'AVAILABLE' ELSE 'OUT_OF_SERVICE' END
+  WHERE  station_id = v_session.station_id;
+
+  prc_generate_invoice(p_session_id, p_invoice_id, p_cost_rwf);
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    ROLLBACK TO sp_end_session;
+    RAISE_APPLICATION_ERROR(pkg_errors.c_session_not_found, 'Session ' || p_session_id || ' does not exist.');
+  WHEN e_not_open THEN
+    ROLLBACK TO sp_end_session;
+    RAISE_APPLICATION_ERROR(pkg_errors.c_session_wrong_state, 'Session ' || p_session_id || ' is already closed.');
+  WHEN e_invalid_energy THEN
+    ROLLBACK TO sp_end_session;
+    RAISE_APPLICATION_ERROR(pkg_errors.c_invalid_energy, 'Energy must be between 0 and ' || v_max_kwh || ' kWh.');
+  WHEN OTHERS THEN
+    ROLLBACK TO sp_end_session;
+    pkg_errors.prc_raise_unexpected('prc_end_session');
+END prc_end_session;

@@ -6,15 +6,17 @@
    File      : 06_show_results.sql
    Purpose   : Show the expected-against-actual table of all recorded tests
    ========================================================== */
-SET LINESIZE 235 PAGESIZE 200
-COLUMN subprogram FORMAT A37
+SET LINESIZE 170 PAGESIZE 200
+COLUMN subprogram FORMAT A35
 COLUMN category FORMAT A9
-COLUMN description FORMAT A56
-COLUMN expected FORMAT A34
-COLUMN actual FORMAT A72 TRUNCATE
+COLUMN description FORMAT A51
+COLUMN expected FORMAT A25
+COLUMN actual FORMAT A30
 COLUMN outcome FORMAT A7
 COLUMN test_id FORMAT 999999
-SELECT test_id, subprogram, category, description, expected, actual, outcome FROM test_result ORDER BY test_id;
+-- Long texts are cut so that every test fits on one line. PASS or FAIL is calculated from the full texts.
+SELECT test_id, subprogram, category, SUBSTR(description, 1, 51) AS description, SUBSTR(expected, 1, 25) AS expected,
+       SUBSTR(REPLACE(actual, CHR(10), ' '), 1, 30) AS actual, outcome FROM test_result ORDER BY test_id;
 SELECT outcome, COUNT(*) AS tests FROM test_result GROUP BY outcome;
 
 PROMPT Tests per script part. A script that stops early would show fewer tests here (expected: 21, 23, 16, 21)

@@ -2,100 +2,94 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:55:20
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:06:02
 
 1 row selected. 
 
 
-TEST_ID SUBPROGRAM                            CATEGORY  DESCRIPTION                                              EXPECTED                           ACTUAL                                                                   OUTCOME
-------- ------------------------------------- --------- -------------------------------------------------------- ---------------------------------- ------------------------------------------------------------------------ -------
-      1 fn_config_value                       NORMAL    Existing setting                                         17                                 17                                                                       PASS   
-      2 fn_config_value                       EDGE      Key in lower case still works                            17                                 17                                                                       PASS   
-      3 fn_config_value                       INVALID   Unknown setting                                          ORA-20001                          ORA-20001: Setting "NOPE" is missing in APP_CONFIG.                      PASS   
-      4 fn_now                                NORMAL    Kigali time is UTC + 2 hours                             2                                  2                                                                        PASS   
-      5 fn_active_tariff                      NORMAL    10:00 is off-peak                                        1                                  1                                                                        PASS   
-      6 fn_active_tariff                      EDGE      16:59 is still off-peak                                  1                                  1                                                                        PASS   
-      7 fn_active_tariff                      EDGE      17:00 is peak (first minute)                             2                                  2                                                                        PASS   
-      8 fn_active_tariff                      EDGE      23:00 is off-peak again                                  1                                  1                                                                        PASS   
-      9 fn_active_tariff                      INVALID   Date before the first tariff                             ORA-20002                          ORA-20002: No OFF_PEAK tariff is valid on 2015-01-01 00:00.              PASS   
-     10 fn_active_tariff                      INVALID   No date at all                                           ORA-20002                          ORA-20002: No OFF_PEAK tariff is valid on (no date).                     PASS   
-     11 fn_session_cost                       NORMAL    Dataset session: 0.58 USD to RWF                         856                                856                                                                      PASS   
-     12 fn_session_cost                       EDGE      Free dataset session costs 0                             0                                  0                                                                        PASS   
-     13 fn_session_cost                       NORMAL    Our session: 10 kWh at peak price 300                    3000                               3000                                                                     PASS   
-     14 fn_session_cost                       INVALID   Session still open                                       ORA-20006                          ORA-20006: Session 10000016 is still open, so it has no cost yet.        PASS   
-     15 fn_session_cost                       INVALID   Session does not exist                                   ORA-20003                          ORA-20003: Session -1 does not exist.                                    PASS   
-     16 fn_is_station_available               NORMAL    Station AVAILABLE                                        Y                                  Y                                                                        PASS   
-     17 fn_is_station_available               EDGE      Station out of service                                   N                                  N                                                                        PASS   
-     18 fn_is_station_available               INVALID   Unknown station                                          N                                  N                                                                        PASS   
-     19 fn_invoice_balance                    NORMAL    Nothing paid yet                                         1000                               1000                                                                     PASS   
-     20 fn_invoice_balance                    EDGE      A failed payment does not reduce the balance             600                                600                                                                      PASS   
-     21 fn_invoice_balance                    INVALID   Invoice does not exist                                   ORA-20008                          ORA-20008: Invoice -1 does not exist.                                    PASS   
-     22 prc_start_session                     NORMAL    Active driver, available station                         OPEN / IN_USE                      OPEN / IN_USE                                                            PASS   
-     23 prc_start_session                     EDGE      Station already in use                                   ORA-20004                          ORA-20004: Station 632920 is not available. Please choose another statio PASS   
-     24 prc_start_session                     EDGE      Driver already charging somewhere else                   ORA-20005                          ORA-20005: Driver 30828105 already has an open session.                  PASS   
-     25 prc_start_session                     INVALID   Unknown driver                                           ORA-20005                          ORA-20005: Driver -1 is not registered.                                  PASS   
-     26 prc_start_session                     INVALID   Unknown station                                          ORA-20004                          ORA-20004: Station -1 is not available. Please choose another station.   PASS   
-     27 prc_start_session                     INVALID   Suspended driver                                         ORA-20005                          ORA-20005: Driver 35897499 is suspended and cannot charge.               PASS   
-     28 prc_end_session                       INVALID   Negative energy                                          ORA-20007                          ORA-20007: Energy must be between 0 and 150 kWh.                         PASS   
-     29 prc_end_session                       EDGE      Just above the 150 kWh limit                             ORA-20007                          ORA-20007: Energy must be between 0 and 150 kWh.                         PASS   
-     30 prc_end_session                       NORMAL    10 kWh: session, station and invoice updated             CLOSED / AVAILABLE / UNPAID        CLOSED / AVAILABLE / UNPAID                                              PASS   
-     31 prc_end_session                       INVALID   Session already closed                                   ORA-20006                          ORA-20006: Session 10000018 is already closed.                           PASS   
-     32 prc_end_session                       INVALID   Session does not exist                                   ORA-20003                          ORA-20003: Session -1 does not exist.                                    PASS   
-     33 prc_end_session                       EDGE      0 kWh with a fault                                       0 / no invoice / OUT_OF_SERVICE /  0 / no invoice / OUT_OF_SERVICE / 1                                      PASS   
-                                                                                                                 1                                                                                                                  
-
-     34 prc_generate_invoice                  NORMAL    Paid dataset session                                     856                                856                                                                      PASS   
-     35 prc_generate_invoice                  EDGE      Free session: amount 0 and no invoice                    0 no invoice                       0 no invoice                                                             PASS   
-     36 prc_generate_invoice                  INVALID   Second invoice for one session                           ORA-20010                          ORA-20010: Session 4228788 already has an invoice.                       PASS   
-     37 prc_record_payment                    EDGE      Provider declines: balance unchanged                     2500                               2500                                                                     PASS   
-     38 prc_record_payment                    NORMAL    Half payment: half goes in, the other half comes out     1250 PARTIALLY_PAID                1250 PARTIALLY_PAID                                                      PASS   
-     39 prc_record_payment                    INVALID   Same provider reference twice                            ORA-20009                          ORA-20009: Transaction "TEST-2" was already recorded.                    PASS   
-     40 prc_record_payment                    INVALID   More than the balance                                    ORA-20009                          ORA-20009: The amount is more than the balance of 1250 RWF.              PASS   
-     41 prc_record_payment                    INVALID   Part of a franc                                          ORA-20009                          ORA-20009: The amount must be in whole RWF.                              PASS   
-     42 prc_record_payment                    INVALID   Method not accepted                                      ORA-20009                          ORA-20009: Payment method must be MOMO, CARD or CASH.                    PASS   
-     43 prc_record_payment                    EDGE      Pay exactly the balance                                  0 PAID                             0 PAID                                                                   PASS   
-     44 prc_record_payment                    INVALID   Invoice does not exist                                   ORA-20008                          ORA-20008: Invoice -1 does not exist.                                    PASS   
-     45 pkg_charging.prc_run_billing          NORMAL    All paid dataset sessions are billed                     379                                379                                                                      PASS   
-     46 pkg_charging.prc_run_billing          NORMAL    One payment per dataset invoice                          379                                379                                                                      PASS   
-     47 pkg_charging.prc_run_billing          EDGE      Second run bills nothing twice                           0 / 0                              0 / 0                                                                    PASS   
-     48 pkg_charging.prc_run_billing          INVALID   Start date after end date                                ORA-20011                          ORA-20011: The start date must be before the end date.                   PASS   
-     49 pkg_charging.fn_driver_balance        NORMAL    Driver owes the new invoice                              2000                               2000                                                                     PASS   
-     50 pkg_charging.fn_driver_balance        EDGE      Driver with no debt                                      0                                  0                                                                        PASS   
-     51 pkg_charging.fn_driver_balance        INVALID   Unknown driver                                           ORA-20005                          ORA-20005: Driver -1 is not registered.                                  PASS   
-     52 pkg_charging.prc_mark_overdue         EDGE      Not yet due: nothing changes                             0                                  0                                                                        PASS   
-     53 pkg_charging.prc_mark_overdue         NORMAL    15 days later: one overdue invoice                       1                                  1                                                                        PASS   
-     54 pkg_charging.prc_record_payment       EDGE      Part payment of an overdue invoice: still overdue        OVERDUE                            OVERDUE                                                                  PASS   
-     55 pkg_charging.prc_reconcile_payments   NORMAL    All approved payments are reconciled                     380                                380                                                                      PASS   
-     56 pkg_charging.prc_reconcile_payments   EDGE      Second run changes nothing                               0                                  0                                                                        PASS   
-     57 pkg_charging.prc_close_ticket         INVALID   Employee does not exist                                  ORA-20101                          ORA-20101: Employee -1 does not exist.                                   PASS   
-     58 pkg_charging.prc_close_ticket         NORMAL    Station goes back to work                                AVAILABLE                          AVAILABLE                                                                PASS   
-     59 pkg_charging.prc_close_ticket         EDGE      Ticket already closed                                    ORA-20012                          ORA-20012: Ticket 5 does not exist or is already closed.                 PASS   
-     60 prc_end_session                       ROLLBACK  Invoice step fails: session, ticket and station are undo session=OPEN station=IN_USE ticket session=OPEN station=IN_USE tickets=0 invoices=379                       PASS   
-                                                        ne                                                       s=0 invoices=379                                                                                                   
-
-     61 day rule                              INVALID   INSERT on Wednesday 16 December 2026                     ORA-20100                          ORA-20100: Employees cannot INSERT on SITE today, Wednesday 16 December  PASS   
-     62 day rule                              INVALID   UPDATE on Wednesday 16 December 2026                     ORA-20100                          ORA-20100: Employees cannot UPDATE on TARIFF today, Wednesday 16 Decembe PASS   
-     63 day rule                              INVALID   DELETE on Wednesday 16 December 2026                     ORA-20100                          ORA-20100: Employees cannot DELETE on PAYMENT today, Wednesday 16 Decemb PASS   
-     64 day rule                              EDGE      INSERT on Friday (last weekday)                          ORA-20100                          ORA-20100: Employees cannot INSERT on SITE today, Friday 18 December 202 PASS   
-     65 day rule                              NORMAL    INSERT on Saturday, not a holiday                        allowed                            allowed                                                                  PASS   
-     66 day rule                              NORMAL    INSERT on Sunday, not a holiday                          allowed                            allowed                                                                  PASS   
-     67 day rule                              INVALID   INSERT on Saturday 26 December, Boxing Day               ORA-20100                          ORA-20100: Employees cannot INSERT on SITE today, Saturday 26 December 2 PASS   
-     68 day rule                              EDGE      INSERT on Saturday 2 January 2027, holiday (new year)    ORA-20100                          ORA-20100: Employees cannot INSERT on SITE today, Saturday 2 January 202 PASS   
-     69 day rule                              EDGE      INSERT on Friday 25 December: weekday AND holiday        ORA-20100                          ORA-20100: Employees cannot INSERT on SITE today, Friday 25 December 202 PASS   
-     70 audit log                             ROLLBACK  9 attempts give 9 audit rows after rollback              9                                  9                                                                        PASS   
-     71 fn_is_upcoming_holiday                NORMAL    On 12 Dec 2026, 1 Jan 2027 is in the upcoming month      Y                                  Y                                                                        PASS   
-     72 fn_is_upcoming_holiday                EDGE      On 31 Dec 2026, 1 Jan 2027 is still upcoming             Y                                  Y                                                                        PASS   
-     73 fn_is_upcoming_holiday                EDGE      On 1 Jan 2027, the upcoming month is February            N                                  N                                                                        PASS   
-     74 fn_is_upcoming_holiday                EDGE      From 31 March, the window is April (30 days)             Y                                  Y                                                                        PASS   
-     75 fn_check_day                          EDGE      29 March 2027, Easter Monday                             HOLIDAY                            HOLIDAY                                                                  PASS   
-     76 trg_payment_compound                  INVALID   Direct overpayment                                       ORA-20009                          ORA-20009: Invoice 1 would be overpaid.                                  PASS   
-                                                                                                                                                    ORA-06512: at "SARAH_ADMIN.TRG_P                                                
-
-     77 fn_count_sessions_safe                INVALID   Injection in a value: OR 1=1                             0                                  0                                                                        PASS   
-     78 fn_count_sessions_safe                INVALID   Injection that reads another table                       0                                  0                                                                        PASS   
-     79 prc_search_sessions                   INVALID   Injection in the column name                             ORA-20101                          ORA-20101: Sort by STARTED_AT, ENERGY_KWH, DURATION_HOURS or AMOUNT_RWF  PASS   
-     80 prc_search_sessions                   INVALID   Injection in the platform value                          no rows                            no rows                                                                  PASS   
-     81 prc_search_sessions                   NORMAL    Real search still works                                  rows returned                      rows returned                                                            PASS   
+TEST_ID SUBPROGRAM                          CATEGORY  DESCRIPTION                                         EXPECTED                  ACTUAL                         OUTCOME
+------- ----------------------------------- --------- --------------------------------------------------- ------------------------- ------------------------------ -------
+      1 fn_config_value                     NORMAL    Existing setting                                    17                        17                             PASS   
+      2 fn_config_value                     EDGE      Key in lower case still works                       17                        17                             PASS   
+      3 fn_config_value                     INVALID   Unknown setting                                     ORA-20001                 ORA-20001: Setting "NOPE" is m PASS   
+      4 fn_now                              NORMAL    Kigali time is UTC + 2 hours                        2                         2                              PASS   
+      5 fn_active_tariff                    NORMAL    10:00 is off-peak                                   1                         1                              PASS   
+      6 fn_active_tariff                    EDGE      16:59 is still off-peak                             1                         1                              PASS   
+      7 fn_active_tariff                    EDGE      17:00 is peak (first minute)                        2                         2                              PASS   
+      8 fn_active_tariff                    EDGE      23:00 is off-peak again                             1                         1                              PASS   
+      9 fn_active_tariff                    INVALID   Date before the first tariff                        ORA-20002                 ORA-20002: No OFF_PEAK tariff  PASS   
+     10 fn_active_tariff                    INVALID   No date at all                                      ORA-20002                 ORA-20002: No OFF_PEAK tariff  PASS   
+     11 fn_session_cost                     NORMAL    Dataset session: 0.58 USD to RWF                    856                       856                            PASS   
+     12 fn_session_cost                     EDGE      Free dataset session costs 0                        0                         0                              PASS   
+     13 fn_session_cost                     NORMAL    Our session: 10 kWh at peak price 300               3000                      3000                           PASS   
+     14 fn_session_cost                     INVALID   Session still open                                  ORA-20006                 ORA-20006: Session 10000088 is PASS   
+     15 fn_session_cost                     INVALID   Session does not exist                              ORA-20003                 ORA-20003: Session -1 does not PASS   
+     16 fn_is_station_available             NORMAL    Station AVAILABLE                                   Y                         Y                              PASS   
+     17 fn_is_station_available             EDGE      Station out of service                              N                         N                              PASS   
+     18 fn_is_station_available             INVALID   Unknown station                                     N                         N                              PASS   
+     19 fn_invoice_balance                  NORMAL    Nothing paid yet                                    1000                      1000                           PASS   
+     20 fn_invoice_balance                  EDGE      A failed payment does not reduce the balance        600                       600                            PASS   
+     21 fn_invoice_balance                  INVALID   Invoice does not exist                              ORA-20008                 ORA-20008: Invoice -1 does not PASS   
+     22 prc_start_session                   NORMAL    Active driver, available station                    OPEN / IN_USE             OPEN / IN_USE                  PASS   
+     23 prc_start_session                   EDGE      Station already in use                              ORA-20004                 ORA-20004: Station 632920 is n PASS   
+     24 prc_start_session                   EDGE      Driver already charging somewhere else              ORA-20005                 ORA-20005: Driver 30828105 alr PASS   
+     25 prc_start_session                   INVALID   Unknown driver                                      ORA-20005                 ORA-20005: Driver -1 is not re PASS   
+     26 prc_start_session                   INVALID   Unknown station                                     ORA-20004                 ORA-20004: Station -1 is not a PASS   
+     27 prc_start_session                   INVALID   Suspended driver                                    ORA-20005                 ORA-20005: Driver 35897499 is  PASS   
+     28 prc_end_session                     INVALID   Negative energy                                     ORA-20007                 ORA-20007: Energy must be betw PASS   
+     29 prc_end_session                     EDGE      Just above the 150 kWh limit                        ORA-20007                 ORA-20007: Energy must be betw PASS   
+     30 prc_end_session                     NORMAL    10 kWh: session, station and invoice updated        CLOSED / AVAILABLE / UNPA CLOSED / AVAILABLE / UNPAID    PASS   
+     31 prc_end_session                     INVALID   Session already closed                              ORA-20006                 ORA-20006: Session 10000090 is PASS   
+     32 prc_end_session                     INVALID   Session does not exist                              ORA-20003                 ORA-20003: Session -1 does not PASS   
+     33 prc_end_session                     EDGE      0 kWh with a fault                                  0 / no invoice / OUT_OF_S 0 / no invoice / OUT_OF_SERVIC PASS   
+     34 prc_generate_invoice                NORMAL    Paid dataset session                                856                       856                            PASS   
+     35 prc_generate_invoice                EDGE      Free session: amount 0 and no invoice               0 no invoice              0 no invoice                   PASS   
+     36 prc_generate_invoice                INVALID   Second invoice for one session                      ORA-20010                 ORA-20010: Session 4228788 alr PASS   
+     37 prc_record_payment                  EDGE      Provider declines: balance unchanged                2500                      2500                           PASS   
+     38 prc_record_payment                  NORMAL    Half payment: half goes in, the other half comes ou 1250 PARTIALLY_PAID       1250 PARTIALLY_PAID            PASS   
+     39 prc_record_payment                  INVALID   Same provider reference twice                       ORA-20009                 ORA-20009: Transaction "TEST-2 PASS   
+     40 prc_record_payment                  INVALID   More than the balance                               ORA-20009                 ORA-20009: The amount is more  PASS   
+     41 prc_record_payment                  INVALID   Part of a franc                                     ORA-20009                 ORA-20009: The amount must be  PASS   
+     42 prc_record_payment                  INVALID   Method not accepted                                 ORA-20009                 ORA-20009: Payment method must PASS   
+     43 prc_record_payment                  EDGE      Pay exactly the balance                             0 PAID                    0 PAID                         PASS   
+     44 prc_record_payment                  INVALID   Invoice does not exist                              ORA-20008                 ORA-20008: Invoice -1 does not PASS   
+     45 pkg_charging.prc_run_billing        NORMAL    All paid dataset sessions are billed                379                       379                            PASS   
+     46 pkg_charging.prc_run_billing        NORMAL    One payment per dataset invoice                     379                       379                            PASS   
+     47 pkg_charging.prc_run_billing        EDGE      Second run bills nothing twice                      0 / 0                     0 / 0                          PASS   
+     48 pkg_charging.prc_run_billing        INVALID   Start date after end date                           ORA-20011                 ORA-20011: The start date must PASS   
+     49 pkg_charging.fn_driver_balance      NORMAL    Driver owes the new invoice                         2000                      2000                           PASS   
+     50 pkg_charging.fn_driver_balance      EDGE      Driver with no debt                                 0                         0                              PASS   
+     51 pkg_charging.fn_driver_balance      INVALID   Unknown driver                                      ORA-20005                 ORA-20005: Driver -1 is not re PASS   
+     52 pkg_charging.prc_mark_overdue       EDGE      Not yet due: nothing changes                        0                         0                              PASS   
+     53 pkg_charging.prc_mark_overdue       NORMAL    15 days later: one overdue invoice                  1                         1                              PASS   
+     54 pkg_charging.prc_record_payment     EDGE      Part payment of an overdue invoice: still overdue   OVERDUE                   OVERDUE                        PASS   
+     55 pkg_charging.prc_reconcile_payments NORMAL    All approved payments are reconciled                380                       380                            PASS   
+     56 pkg_charging.prc_reconcile_payments EDGE      Second run changes nothing                          0                         0                              PASS   
+     57 pkg_charging.prc_close_ticket       INVALID   Employee does not exist                             ORA-20101                 ORA-20101: Employee -1 does no PASS   
+     58 pkg_charging.prc_close_ticket       NORMAL    Station goes back to work                           AVAILABLE                 AVAILABLE                      PASS   
+     59 pkg_charging.prc_close_ticket       EDGE      Ticket already closed                               ORA-20012                 ORA-20012: Ticket 32 does not  PASS   
+     60 prc_end_session                     ROLLBACK  Invoice step fails: session, ticket and station are session=OPEN station=IN_U session=OPEN station=IN_USE ti PASS   
+     61 day rule                            INVALID   INSERT on Wednesday 16 December 2026                ORA-20100                 ORA-20100: Employees cannot IN PASS   
+     62 day rule                            INVALID   UPDATE on Wednesday 16 December 2026                ORA-20100                 ORA-20100: Employees cannot UP PASS   
+     63 day rule                            INVALID   DELETE on Wednesday 16 December 2026                ORA-20100                 ORA-20100: Employees cannot DE PASS   
+     64 day rule                            EDGE      INSERT on Friday (last weekday)                     ORA-20100                 ORA-20100: Employees cannot IN PASS   
+     65 day rule                            NORMAL    INSERT on Saturday, not a holiday                   allowed                   allowed                        PASS   
+     66 day rule                            NORMAL    INSERT on Sunday, not a holiday                     allowed                   allowed                        PASS   
+     67 day rule                            INVALID   INSERT on Saturday 26 December, Boxing Day          ORA-20100                 ORA-20100: Employees cannot IN PASS   
+     68 day rule                            EDGE      INSERT on Saturday 2 January 2027, holiday (new yea ORA-20100                 ORA-20100: Employees cannot IN PASS   
+     69 day rule                            EDGE      INSERT on Friday 25 December: weekday AND holiday   ORA-20100                 ORA-20100: Employees cannot IN PASS   
+     70 audit log                           ROLLBACK  9 attempts give 9 audit rows after rollback         9                         9                              PASS   
+     71 fn_is_upcoming_holiday              NORMAL    On 12 Dec 2026, 1 Jan 2027 is in the upcoming month Y                         Y                              PASS   
+     72 fn_is_upcoming_holiday              EDGE      On 31 Dec 2026, 1 Jan 2027 is still upcoming        Y                         Y                              PASS   
+     73 fn_is_upcoming_holiday              EDGE      On 1 Jan 2027, the upcoming month is February       N                         N                              PASS   
+     74 fn_is_upcoming_holiday              EDGE      From 31 March, the window is April (30 days)        Y                         Y                              PASS   
+     75 fn_check_day                        EDGE      29 March 2027, Easter Monday                        HOLIDAY                   HOLIDAY                        PASS   
+     76 trg_payment_compound                INVALID   Direct overpayment                                  ORA-20009                 ORA-20009: Invoice 1 would be  PASS   
+     77 fn_count_sessions_safe              INVALID   Injection in a value: OR 1=1                        0                         0                              PASS   
+     78 fn_count_sessions_safe              INVALID   Injection that reads another table                  0                         0                              PASS   
+     79 prc_search_sessions                 INVALID   Injection in the column name                        ORA-20101                 ORA-20101: Sort by STARTED_AT, PASS   
+     80 prc_search_sessions                 INVALID   Injection in the platform value                     no rows                   no rows                        PASS   
+     81 prc_search_sessions                 NORMAL    Real search still works                             rows returned             rows returned                  PASS   
 
 81 rows selected. 
 

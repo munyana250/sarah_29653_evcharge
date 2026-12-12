@@ -257,7 +257,7 @@ Rows (1st) Rows (avg) Rows (max)  Row Source Operation
 SQL ID: cfq16rdfbj438 Plan Hash: 0
 
 BEGIN DBMS_SESSION.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE); END;
- 
+
 call     count       cpu    elapsed       disk      query    current        rows
 ------- ------  -------- ---------- ---------- ---------- ----------  ----------
 Parse        0      0.00       0.00          0          0          0           0

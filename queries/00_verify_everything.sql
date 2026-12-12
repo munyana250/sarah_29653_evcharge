@@ -57,8 +57,8 @@ BEGIN
   title('PHASE IV: TABLES AND DATA');
   v_number := fn_number('SELECT COUNT(*) FROM charging_session WHERE source_amount_usd IS NOT NULL');
   check_that('All 3,395 dataset sessions are loaded', v_number = 3395, v_number);
-  v_number := fn_number(q'[SELECT COUNT(*) FROM user_constraints WHERE constraint_type IN ('P','R','U','C') AND (status <> 'ENABLED' OR validated <> 'VALIDATED')]');
-  check_that('Every constraint is ENABLED and VALIDATED', v_number = 0, v_number || ' problems');
+  v_number := fn_number(q'[SELECT COUNT(*) FROM user_constraints WHERE constraint_type IN ('P','R','U','C') AND (status <> 'ENABLED' OR validated <> 'VALIDATED' OR generated = 'GENERATED NAME')]');
+  check_that('Every constraint is named, ENABLED and VALIDATED', v_number = 0, v_number || ' problems');
   v_number := fn_number('SELECT COUNT(*) FROM charging_session s LEFT JOIN driver d ON d.driver_id = s.driver_id WHERE d.driver_id IS NULL');
   check_that('No session without a driver', v_number = 0, v_number || ' orphans');
   prc_set_test_date(DATE '2026-12-19');                    -- a normal Saturday, so the day rule lets the tests pass through

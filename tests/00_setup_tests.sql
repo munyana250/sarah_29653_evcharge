@@ -8,7 +8,7 @@
    ========================================================== */
 DROP TABLE IF EXISTS test_result PURGE;
 CREATE TABLE test_result (
-  test_id     NUMBER GENERATED ALWAYS AS IDENTITY CONSTRAINT pk_test_result PRIMARY KEY USING INDEX TABLESPACE evcharge_idx,
+  test_id     NUMBER GENERATED ALWAYS AS IDENTITY CONSTRAINT nn_test_result_id NOT NULL CONSTRAINT pk_test_result PRIMARY KEY USING INDEX TABLESPACE evcharge_idx,
   subprogram  VARCHAR2(60 CHAR)  CONSTRAINT nn_test_result_subprogram NOT NULL,
   category    VARCHAR2(10 CHAR)  CONSTRAINT ck_test_result_category CHECK (category IN ('NORMAL','EDGE','INVALID','ROLLBACK')),
   description VARCHAR2(120 CHAR) CONSTRAINT nn_test_result_description NOT NULL,

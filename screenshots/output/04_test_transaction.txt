@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:55:05
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:05:26
 
 1 row selected. 
 
@@ -10,7 +10,7 @@ WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:55:05
 PL/SQL procedure successfully completed.
 
 Before : session=OPEN station=IN_USE tickets=0 invoices=379
-Error  : ORA-20002: No OFF_PEAK tariff is valid on 2026-12-12 16:55.
+Error  : ORA-20002: No OFF_PEAK tariff is valid on 2026-12-13 00:05.
 After  : session=OPEN station=IN_USE tickets=0 invoices=379
 
 

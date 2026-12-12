@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 14:54:26
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:06:13
 
 1 row selected. 
 
@@ -32,13 +32,13 @@ NN_APP_CONFIG_VALUE                CHECK / NOT NULL APP_CONFIG           ENABLED
 PK_APP_CONFIG                      PRIMARY KEY      APP_CONFIG           ENABLED  VALIDATED     USER NAME     
 CK_AUDIT_LOG_OPERATION             CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 CK_AUDIT_LOG_RESULT                CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
+NN_AUDIT_LOG_ID                    CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 NN_AUDIT_LOG_LOGGED_AT             CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 NN_AUDIT_LOG_OPERATION             CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 NN_AUDIT_LOG_RESULT                CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 NN_AUDIT_LOG_RULE_DATE             CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 NN_AUDIT_LOG_TABLE                 CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 NN_AUDIT_LOG_USER                  CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
-SYS_C009056                        CHECK / NOT NULL AUDIT_LOG            ENABLED  VALIDATED     GENERATED NAME
 PK_AUDIT_LOG                       PRIMARY KEY      AUDIT_LOG            ENABLED  VALIDATED     USER NAME     
 CK_SESSION_DATES                   CHECK / NOT NULL CHARGING_SESSION     ENABLED  VALIDATED     USER NAME     
 CK_SESSION_ENERGY                  CHECK / NOT NULL CHARGING_SESSION     ENABLED  VALIDATED     USER NAME     
@@ -152,19 +152,14 @@ PK_TARIFF                          PRIMARY KEY      TARIFF               ENABLED
 UQ_TARIFF_BAND_FROM                UNIQUE           TARIFF               ENABLED  VALIDATED     USER NAME     
 CK_TEST_RESULT_CATEGORY            CHECK / NOT NULL TEST_RESULT          ENABLED  VALIDATED     USER NAME     
 NN_TEST_RESULT_DESCRIPTION         CHECK / NOT NULL TEST_RESULT          ENABLED  VALIDATED     USER NAME     
+NN_TEST_RESULT_ID                  CHECK / NOT NULL TEST_RESULT          ENABLED  VALIDATED     USER NAME     
 NN_TEST_RESULT_RUN_AT              CHECK / NOT NULL TEST_RESULT          ENABLED  VALIDATED     USER NAME     
 NN_TEST_RESULT_SUBPROGRAM          CHECK / NOT NULL TEST_RESULT          ENABLED  VALIDATED     USER NAME     
-SYS_C009796                        CHECK / NOT NULL TEST_RESULT          ENABLED  VALIDATED     GENERATED NAME
 PK_TEST_RESULT                     PRIMARY KEY      TEST_RESULT          ENABLED  VALIDATED     USER NAME     
 
 127 rows selected. 
 
 Constraints with a system-generated name (expected: no rows)
 
-CONSTRAINT_NAME                    TABLE_NAME          
----------------------------------- --------------------
-SYS_C009796                        TEST_RESULT         
-SYS_C009056                        AUDIT_LOG           
-
-2 rows selected. 
+0 rows selected. 
 

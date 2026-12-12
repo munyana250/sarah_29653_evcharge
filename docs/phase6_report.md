@@ -123,15 +123,31 @@ Changes are allowed on weekends that are not holidays."*
 
 ## Evidence
 
-The web app refusing an employee on a Wednesday:
+Weekday, weekend and holiday:
 
-![Refused change](../innovation/screenshots/02_employee_denied_weekday.png)
+![Weekday, weekend and holiday:](../screenshots/phase6_01_day_rule.png)
 
-The audit log, read by the analyst account:
+Audit log with the user names:
 
-![Audit log](../innovation/screenshots/04_audit_log.png)
+![Audit log with the user names:](../screenshots/phase6_02_audit_log.png)
 
-Text output of every test: `screenshots/output/` (07, 08, 09 and 10 for this phase).
+TKPROF totals of both transactions:
+
+![TKPROF totals of both transactions:](../screenshots/phase6_05_tkprof.png)
+
+SQL injection:
+
+![SQL injection:](../screenshots/phase6_03_sql_injection.png)
+
+The clerk is blocked:
+
+![The clerk is blocked:](../screenshots/phase6_04_clerk_blocked.png)
+
+The web app refuses an employee on a Wednesday:
+
+![The web app refuses an employee on a Wednesday:](../innovation/screenshots/02_employee_denied_weekday.png)
+
+All screenshots are in `screenshots/`, and the text outputs in `screenshots/output/`.
 
 ## Q8. Feedback
 

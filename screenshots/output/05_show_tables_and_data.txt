@@ -1,0 +1,56 @@
+SQL Format Cleared
+
+PDB                            DB_USER        RUN_AT             
+------------------------------ -------------- -------------------
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:01:05
+
+1 row selected. 
+
+1. Tables and number of rows
+
+TABLE_NAME               TABLESPACE_NAME   ROW_COUNT
+------------------------ ---------------- ----------
+APP_CONFIG               EVCHARGE_DATA             7
+AUDIT_LOG                EVCHARGE_DATA          2116
+CHARGING_SESSION         EVCHARGE_DATA          3395
+CLEANING_LOG             EVCHARGE_DATA             6
+DRIVER                   EVCHARGE_DATA            85
+DRIVER_SITE              EVCHARGE_DATA           156
+EMPLOYEE                 EVCHARGE_DATA             4
+FACILITY_TYPE            EVCHARGE_DATA             4
+HOLIDAYS                 EVCHARGE_DATA            29
+INVOICE                  EVCHARGE_DATA           379
+MAINTENANCE_TICKET       EVCHARGE_DATA             0
+PAYMENT                  EVCHARGE_DATA           379
+PLATFORM                 EVCHARGE_DATA             3
+SITE                     EVCHARGE_DATA            25
+STATION                  EVCHARGE_DATA           105
+STG_CHARGING_SESSION     EVCHARGE_DATA          3395
+TARIFF                   EVCHARGE_DATA             2
+TEST_RESULT              EVCHARGE_DATA            81
+
+2. Sample rows of CHARGING_SESSION
+
+SESSION_ID  DRIVER_ID STATION_ID STARTED          ENDED            ENERGY_KWH STATUS     SOURCE_AMOUNT_USD
+---------- ---------- ---------- ---------------- ---------------- ---------- ---------- -----------------
+   7093670   30828105     632920 2014-11-18 15:01 2014-11-18 18:26       5.61 CLOSED                     0
+   1366563   35897499     582873 2014-11-18 15:40 2014-11-18 17:11       7.78 CLOSED                     0
+   3075723   35897499     549414 2014-11-19 17:40 2014-11-19 19:51       9.74 CLOSED                     0
+   3730551   30828105     569889 2014-11-19 19:01 2014-11-19 22:10       9.03 CLOSED                     0
+   7080329   30828105     612116 2014-11-20 19:20 2014-11-20 21:48       6.95 CLOSED                     0
+   4228788   35897499     129465 2014-11-21 12:05 2014-11-21 16:46       6.76 CLOSED                   .58
+   3829635   30828105     549414 2014-11-21 19:02 2014-11-21 21:31       7.38 CLOSED                     0
+   6139758   30828105     129465 2014-11-24 17:16 2014-11-24 19:31       6.69 CLOSED                     0
+
+3. Sample rows of INVOICE with the payments
+
+INVOICE_ID SESSION_ID AMOUNT_RWF STATUS     PAYMENT_ID   PAID_RWF METHOD   PAYMENT_STATUS
+---------- ---------- ---------- ---------- ---------- ---------- -------- --------------
+         1    3244147        738 PAID                1        738 SOURCE   APPROVED      
+         2    1218571        738 PAID                2        738 SOURCE   APPROVED      
+         3    5075871        738 PAID                3        738 SOURCE   APPROVED      
+         4    2407671       3321 PAID                4       3321 SOURCE   APPROVED      
+         5    4483998        738 PAID                5        738 SOURCE   APPROVED      
+         6    3634959       1225 PAID                6       1225 SOURCE   APPROVED      
+         7    7232597        989 PAID                7        989 SOURCE   APPROVED      
+         8    4031436       2214 PAID                8       2214 SOURCE   APPROVED      

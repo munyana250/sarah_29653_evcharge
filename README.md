@@ -37,10 +37,10 @@ holidays) come from the system design. The raw file is never edited. Invoices an
 |---|---|---|
 | [I](#phase-i--business-process-modeling) | Understand the business process | Complete |
 | [II](#phase-ii--data-sourcing-and-normalization) | Turn the raw data into a 3NF design | Complete |
-| [III](#phase-iii--database-creation) | Create the Oracle PDB | Scripts complete, screenshots to be added |
-| [IV](#phase-iv--tables-and-data-loading) | Build the tables and load the data | Scripts complete, screenshots to be added |
-| [V](#phase-v--plsql-development) | Write the business logic | Code complete, screenshots to be added |
-| [VI](#phase-vi--triggers-auditing-and-security) | Protect and audit the data | Code complete, screenshots and feedback to be added |
+| [III](#phase-iii--database-creation) | Create the Oracle PDB | Complete |
+| [IV](#phase-iv--tables-and-data-loading) | Build the tables and load the data | Complete |
+| [V](#phase-v--plsql-development) | Write the business logic | Complete |
+| [VI](#phase-vi--triggers-auditing-and-security) | Protect and audit the data | Complete, feedback to be added |
 | [VII](#phase-vii--innovation-and-presentation) | Connect an app and present the system | App, diagram and slides complete |
 
 ### Phase I – Business Process Modeling
@@ -80,6 +80,8 @@ EM Express does not exist in Oracle 23ai and later, so the DBA panel of SQL Deve
 | Archive log mode, and why it belongs to the CDB | [04_archive_log.sql](database/setup/04_archive_log.sql) |
 | Verification | [05_verify.sql](database/setup/05_verify.sql), [output](screenshots/output/05_verify.txt) |
 
+![PDB, user and tablespaces](screenshots/phase3_01_verify_pdb.png)
+
 ### Phase IV – Tables and Data Loading
 
 3,395 sessions, 85 drivers, 105 stations and 25 sites, loaded through a staging table. Row counts match and there are no orphans.
@@ -92,6 +94,10 @@ EM Express does not exist in Oracle 23ai and later, so the DBA panel of SQL Deve
 | Joins, GROUP BY, subqueries, execution plan | [queries/](queries/) |
 | Types, reasons and foreign-key decisions | [data_dictionary.md](docs/design/data_dictionary.md) |
 
+![Tables and sample data](screenshots/phase4_01_tables_and_data.png)
+
+More results: [One rejected change per constraint type, and the status of all constraints](screenshots/phase4_02_constraint_tests.png) · [CASCADE, SET NULL and NO ACTION](screenshots/phase4_03_delete_rules.png) · [Row counts, orphans and constraint status](screenshots/phase4_04_validation.png) · [Joins, GROUP BY, subqueries and views](screenshots/phase4_05_queries_and_views.png) · [Execution plan before and after the index](screenshots/phase4_06_explain_plan.png)
+
 ### Phase V – PL/SQL Development
 
 | Deliverable | Where |
@@ -102,6 +108,10 @@ EM Express does not exist in Oracle 23ai and later, so the DBA panel of SQL Deve
 | `pkg_charging`, with two private subprograms and bulk billing | [plsql/packages/](plsql/packages/) |
 | 5 window-function analyses with their business questions | [plsql/analytics/](plsql/analytics/README.md) |
 | 81 recorded tests, all pass | [tests/](tests/README.md), [results](screenshots/output/06_show_results.txt) |
+
+![Rollback test](screenshots/phase5_03_rollback_test.png)
+
+More results: [No compilation errors, and the code of one procedure](screenshots/phase5_01_compiled_objects.png) · [All 81 tests: expected against actual](screenshots/phase5_02_test_results.png) · [Sites ranked by income](screenshots/phase5_04_window_function.png)
 
 ### Phase VI – Triggers, Auditing and Security
 
@@ -116,6 +126,10 @@ Employees cannot change data on weekdays or public holidays. Every attempt is sa
 | SQL Trace and TKPROF for two transactions | [trace/](trace/) |
 | Report | [phase6_report.pdf](docs/phase6_report.pdf) |
 
+![Changes refused on weekdays and holidays](screenshots/phase6_01_day_rule.png)
+
+More results: [Audit log with users, ALLOWED and DENIED](screenshots/phase6_02_audit_log.png) · [SQL injection works on unsafe code and fails on ours](screenshots/phase6_03_sql_injection.png) · [A user without privileges is blocked](screenshots/phase6_04_clerk_blocked.png) · [TKPROF totals of the two traced transactions](screenshots/phase6_05_tkprof.png)
+
 ### Phase VII – Innovation and Presentation
 
 | Deliverable | Where |
@@ -124,6 +138,8 @@ Employees cannot change data on weekdays or public holidays. Every attempt is sa
 | Pipeline diagram | [data_pipeline.png](docs/pipeline/data_pipeline.png), [draw.io file](docs/pipeline/data_pipeline.drawio) |
 | Presentation, 10 slides | [docs/presentation/](docs/presentation/) |
 | Live demo script | [demo_script.md](docs/demo_script.md) |
+
+All screenshots on one page: [screenshots/README.md](screenshots/README.md).
 
 ## Database design
 

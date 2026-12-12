@@ -7,6 +7,6 @@ for pair in "01_trace_single_session single_session" "02_trace_bulk_billing bulk
   set -- $pair
   file=$(scripts/run_sql.sh "trace/$1.sql" </dev/null | grep -o '/opt/.*\.trc' | tail -1)
   docker exec oracle-free bash -c "\$ORACLE_HOME/bin/tkprof $file /tmp/$2.txt sys=no sort=exeela" >/dev/null
-  docker cp -q "oracle-free:/tmp/$2.txt" "trace/tkprof_$2.txt"
+  docker exec oracle-free bash -c "tr -d '\\000' < /tmp/$2.txt" > "trace/tkprof_$2.txt"      # TKPROF writes one null character
   echo "trace/tkprof_$2.txt  <-  $file"
 done

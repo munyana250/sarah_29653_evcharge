@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS holidays (
 ) TABLESPACE evcharge_data;
 
 CREATE TABLE IF NOT EXISTS audit_log (
-  audit_id      NUMBER GENERATED ALWAYS AS IDENTITY CONSTRAINT pk_audit_log PRIMARY KEY USING INDEX TABLESPACE evcharge_idx,
+  audit_id      NUMBER GENERATED ALWAYS AS IDENTITY CONSTRAINT nn_audit_log_id NOT NULL CONSTRAINT pk_audit_log PRIMARY KEY USING INDEX TABLESPACE evcharge_idx,
   db_user       VARCHAR2(128 CHAR) CONSTRAINT nn_audit_log_user      NOT NULL,
   logged_at     TIMESTAMP          CONSTRAINT nn_audit_log_logged_at NOT NULL,  -- the real time, always
   rule_date     DATE               CONSTRAINT nn_audit_log_rule_date NOT NULL,  -- the date the rule was checked against
