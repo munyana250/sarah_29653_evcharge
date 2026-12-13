@@ -163,7 +163,12 @@ All screenshots are in `screenshots/`, and the text outputs in `screenshots/outp
 every table follows. The autonomous transaction also did exactly what we needed: the change is cancelled and the DENIED row is still there. And the
 web app did not need a single line about weekdays, because the database already says no.
 
-**What was difficult.** The sentence "public holidays of the upcoming month" took more thinking than the code. Taken literally it never blocks
+**What was difficult.** The hardest part was not the triggers. It was configuring Oracle in Docker and getting every tool connected to it.
+The database was healthy, but the login failed because of a wrong username, and VS Code opened the SQL files in an extension made for another
+database. We solved it by checking one layer at a time: container, port, PDB, username, password. It matters in this phase
+too, because the tests need several users (administrator, clerk, station account), and each one needs a working connection.
+
+In the rules themselves, the sentence "public holidays of the upcoming month" took more thinking than the code. Taken literally it never blocks
 anything, because today is never in next month. We had to choose a meaning, explain it, and test the end of December carefully.
 
 The audit log also gave a surprise. 117 attempts produced 119 rows, and at first that looked like a bug. It was not: deleting from DRIVER or

@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 23:00:15
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 06:51:38
 
 1 row selected. 
 
@@ -68,7 +68,7 @@ Help: https://docs.oracle.com/error-help/db/ora-02292/
 
 SESSIONS_STILL_THERE
 --------------------
-                  48
+                  49
 
 1 row selected. 
 
@@ -85,7 +85,7 @@ DRIVER_SITE_ROWS
 1 row inserted.
 
 
-48 rows updated.
+49 rows updated.
 
 
 5 rows updated.
@@ -96,7 +96,7 @@ DRIVER_SITE_ROWS
 
 SESSIONS_UNDER_NEW_KEY
 ----------------------
-                    48
+                    49
 
 1 row selected. 
 

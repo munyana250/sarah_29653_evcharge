@@ -180,7 +180,7 @@ attempt stays in the audit log with the user, the time, the table and the reason
 | 5. Who can do what? | Staff use the package, stations use three procedures, analysts only read. Nobody except the administrator can touch a business table |
 | 6. Where could SQL injection happen? | Only in the search, where the user picks the sort column. Values are bind variables, and the column must be on our list |
 | 7. How do you test a weekend on a Tuesday? | With a test date that only the administrator can set |
-| 8. What worked and what was hard? | The audit log worked well. Understanding "upcoming month" was the hard part |
+| 8. What worked and what was hard? | The audit log worked well. The connection to Oracle in Docker was the hardest part, then the meaning of "upcoming month" |
 
 
 More screenshots: [audit log](screenshots/phase6_02_audit_log.png) · [SQL injection](screenshots/phase6_03_sql_injection.png) ·
@@ -272,6 +272,20 @@ trace/run_tkprof.sh
 
 In a hurry? Run [00_verify_everything.sql](queries/00_verify_everything.sql) in SQL Developer. It checks phases III to VI in one go.
 
+### If it does not connect
+
+Check in this order, and stop at the first problem:
+
+| Check | How | If it is wrong |
+|---|---|---|
+| 1. Is the container running? | `docker ps` shows `oracle-free` as *healthy* | `docker start oracle-free`, then wait until it is healthy |
+| 2. Is it the right port? | Host `localhost`, port `1521` | Use an Oracle tool. A web browser cannot open this port |
+| 3. Is it the right database? | Service name `wed_29653_sarah_evcharge_db`, not `FREE` | ORA-12514 means the name is wrong or the PDB is closed |
+| 4. Is it the right user? | `sarah_admin`, not `Sarah` | ORA-01017 means a wrong username or password |
+| 5. Is it the right extension? | Oracle SQL Developer in VS Code, not SQL Server | Choose the connection again at the bottom right |
+
+The data is in the Docker volume `oracle-data`, so restarting the container does not delete it.
+
 ## Innovation
 
 The app is written in Python with Streamlit and python-oracledb. Employees start and stop sessions and take payments, drivers serve themselves, and analysts
@@ -293,6 +307,14 @@ Installation, versions and more screenshots: [innovation/README.md](innovation/R
 ![Data pipeline](docs/pipeline/data_pipeline.png)
 
 ### Challenges
+**The hardest part came before any SQL: getting Oracle to run in Docker and connecting to it.** The container was running and the database
+was healthy, but the connection was still refused. From the outside, every cause looks the same: "it does not connect". There were in fact
+two small problems. The username was typed as `Sarah` instead of `sarah_admin`, which gives ORA-01017. And VS Code had two database extensions, so the SQL files opened in the one for Microsoft SQL Server, which
+cannot talk to Oracle.
+
+What helped was to stop guessing and check one layer at a time: the container, the port, the PDB, the username, the password. That order is
+now in [If it does not connect](#if-it-does-not-connect).
+
 **Every date was two thousand years old.** The file says 0014 and 0015 instead of 2014 and 2015, on all 3,395 rows. Nothing
 fails when you load that, because Oracle accepts the year 14. It only showed up when the quality problems were counted. The century is now
 corrected in the staging table, and the raw file stays as it was.

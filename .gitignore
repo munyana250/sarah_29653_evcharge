@@ -22,3 +22,6 @@ __pycache__/
 CLAUDE.md
 # course briefs: the lecturer's documents, kept locally
 briefs/
+# private working notes and Office lock files
+notes/
+~$*
