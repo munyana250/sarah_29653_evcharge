@@ -45,6 +45,7 @@ kWh) are my own assumptions. The file has no invoices or payments. The PL/SQL co
 
 | Phase | What it adds | Status |
 |---|---|---|
+| 0 | The [project proposal](docs/proposal/proposal.pdf): problem, users, data, rules and innovation | Complete |
 | [I](#phase-i--business-process-modeling) | How charging, billing and payment work | Complete |
 | [II](#phase-ii--data-sourcing-and-normalization) | One wide file becomes a 3NF design | Complete |
 | [III](#phase-iii--database-creation) | The Oracle PDB, its user and its tablespaces | Complete |
