@@ -159,8 +159,18 @@ All screenshots are in `screenshots/`, and the text outputs in `screenshots/outp
 
 ## Q8. Feedback
 
-*To be written by the student, in her own words:*
+**What worked well.** Putting the rule in one procedure. All 13 triggers call `prc_enforce_day_rule`, so a correction is made once and
+every table follows. The autonomous transaction also did exactly what we needed: the change is cancelled and the DENIED row is still there. And the
+web app did not need a single line about weekdays, because the database already says no.
 
-- What worked well in this phase?
-- What was difficult, and how did you solve it?
-- What would you improve with more time?
+**What was difficult.** The sentence "public holidays of the upcoming month" took more thinking than the code. Taken literally it never blocks
+anything, because today is never in next month. We had to choose a meaning, explain it, and test the end of December carefully.
+
+The audit log also gave a surprise. 117 attempts produced 119 rows, and at first that looked like a bug. It was not: deleting from DRIVER or
+SITE also deletes from DRIVER_SITE, and that table has its own trigger.
+
+**What we would improve with more time.**
+- Read each setting once. In one charging session, 48 of 121 executions only read APP_CONFIG.
+- Replace the 2027 holidays with the official list when the government publishes it. Today they are marked as not confirmed.
+- Stop using the owner of the tables for daily work, because a DBA can switch a trigger off.
+- Send a message to the manager when many attempts are refused on one day, instead of waiting for someone to open the log.

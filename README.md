@@ -53,8 +53,8 @@ were not in the file. Our PL/SQL creates them from the 379 sessions that were pa
 | [III](#phase-iii--database-creation) | The Oracle PDB, its user and its tablespaces | Complete |
 | [IV](#phase-iv--tables-and-data-loading) | Tables, rules and the loaded data | Complete |
 | [V](#phase-v--plsql-development) | Starting, ending, billing and paying a session | Complete |
-| [VI](#phase-vi--triggers-auditing-and-security) | Who may change what, and when | Feedback (question 8) to be added |
-| [VII](#phase-vii--innovation-and-presentation) | The web app, the pipeline and the presentation | "Challenges" to be added |
+| [VI](#phase-vi--triggers-auditing-and-security) | Who may change what, and when | Complete |
+| [VII](#phase-vii--innovation-and-presentation) | The web app, the pipeline and the presentation | Complete |
 
 Every screenshot is on [one page](screenshots/README.md), and the text output of every script is in [screenshots/output/](screenshots/output/).
 
@@ -71,7 +71,9 @@ free. The driver pays by mobile money, card or cash, and the finance officer fol
 | Diagram files | [PDF](docs/business_process/business_process_diagram.pdf), [draw.io source](docs/business_process/business_process_diagram.drawio) |
 | Supporting explanation, one page | [business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf) |
 
-![Published business process diagram](screenshots/phase1_01_published_diagram.png)
+![Business process diagram](docs/business_process/business_process_diagram.png)
+
+The letters on the tasks show what happens to the data: **C**reate, **R**etrieve, **U**pdate. Nothing is deleted.
 
 ### Phase II – Data Sourcing and Normalization
 
@@ -166,6 +168,20 @@ attempt stays in the audit log with the user, the time, the table and the reason
 | Report | [phase6_report.pdf](docs/phase6_report.pdf) |
 
 ![Changes refused on weekdays and holidays](screenshots/phase6_01_day_rule.png)
+
+**The report questions, in short** (full answers in the [report](docs/phase6_report.pdf))
+
+| Question | Answer |
+|---|---|
+| 1. Which holidays are in the upcoming month? | From the first to the last day of the next month. In December that is January of the next year |
+| 2. Why a compound trigger? | On `PAYMENT` we check the day first, collect the invoices row by row, and check for overpayment at the end. A simple row trigger would fail with ORA-04091 (mutating table) |
+| 3. How does a denied attempt stay in the log? | The log is written in its own transaction, so cancelling the change does not cancel the log |
+| 4. What did TKPROF show? | One session needs 121 executions. In bulk billing it is about 4.3 per session |
+| 5. Who can do what? | Staff use the package, stations use three procedures, analysts only read. Nobody except the administrator can touch a business table |
+| 6. Where could SQL injection happen? | Only in the search, where the user picks the sort column. Values are bind variables, and the column must be on our list |
+| 7. How do you test a weekend on a Tuesday? | With a test date that only the administrator can set |
+| 8. What worked and what was hard? | The audit log worked well. Understanding "upcoming month" was the hard part |
+
 
 More screenshots: [audit log](screenshots/phase6_02_audit_log.png) · [SQL injection](screenshots/phase6_03_sql_injection.png) ·
 [blocked user](screenshots/phase6_04_clerk_blocked.png) · [TKPROF](screenshots/phase6_05_tkprof.png)
@@ -277,13 +293,28 @@ Installation, versions and more screenshots: [innovation/README.md](innovation/R
 ![Data pipeline](docs/pipeline/data_pipeline.png)
 
 ### Challenges
-<!-- STUDENT: write this section in your own words. Real problems from this project that you can use:
-     - every date in the file had the wrong century (0014 instead of 2014)
-     - distance depends on the driver AND the site, which led to the DRIVER_SITE table
-     - identity columns created constraints with system names (SYS_C...), found by our own check
-     - a payment of 10.5 RWF was rounded to 11 before our check, found by a test
-     - the "upcoming month" rule needs a clear interpretation, and testing it needs a test date -->
-*To be written by the student.*
+**Every date was two thousand years old.** The file says 0014 and 0015 instead of 2014 and 2015, on all 3,395 rows. Nothing
+fails when you load that, because Oracle accepts the year 14. It only showed up when the quality problems were counted. The century is now
+corrected in the staging table, and the raw file stays as it was.
+
+**Where does the distance belong?** At first it looks like a fact about the driver. But 34 drivers charge at more than one site, and the
+distance is different each time. It needed its own table, `DRIVER_SITE`.
+
+**The holiday rule can be read in two ways.** "Public holidays of the upcoming month" cannot mean *next month, seen from today*,
+because today is never in next month and nothing would ever be refused. We read it as a plan: in December you prepare the holidays of January, and the
+block works when those days arrive.
+
+**You cannot wait for a Saturday to test a weekend.** The rule takes its date from a function, so the administrator can set a test date.
+Each use is logged, otherwise it would be an easy way around the rule.
+
+**Half a franc disappeared.** A payment of 10.5 RWF was accepted as 11. The parameter copied the type of a whole-number column, so Oracle
+rounded the amount before our check could see it. A test found this, not a person.
+
+**Names we did not choose.** Two constraints were still called `SYS_C…`, although the others had proper names. They came from
+identity columns. They have names now, and the one-click check looks for this mistake.
+
+**The tools were not always what the brief expected.** EM Express is gone from this Oracle version, and SQL Developer for VS Code has no
+tablespaces page, so a query shows that information instead.
 
 ### Future work
 - **Reservations.** Short gaps between drivers at busy stations suggest that people wait. Booking a station would help them.
