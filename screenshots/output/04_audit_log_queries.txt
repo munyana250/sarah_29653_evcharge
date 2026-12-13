@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 06:52:45
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 07:25:48
 
 1 row selected. 
 
@@ -10,18 +10,18 @@ WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 06:52:45
 
   AUDIT_ID DB_USER      LOGGED           RULE_DAY       TABLE_NAME         OPERATION RESULT   MESSAGE                                                                 
 ---------- ------------ ---------------- -------------- ------------------ --------- -------- ------------------------------------------------------------------------
-      4594 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN INVOICE            UPDATE    ALLOWED  Self-service channel, not an employee                                   
-      4593 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN PAYMENT            INSERT    ALLOWED                                                                          
-      4592 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN INVOICE            INSERT    ALLOWED  Self-service channel, not an employee                                   
-      4591 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
-      4590 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN CHARGING_SESSION   UPDATE    ALLOWED  Self-service channel, not an employee                                   
-      4589 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
-      4588 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN CHARGING_SESSION   INSERT    ALLOWED  Self-service channel, not an employee                                   
-      4587 EVC_CHANNEL  2026-12-13 08:52 2026-12-13 SUN DRIVER_SITE        INSERT    ALLOWED  Self-service channel, not an employee                                   
-      4586 EVC_CLERK    2026-12-13 08:52 2026-12-13 SUN INVOICE            UPDATE    ALLOWED                                                                          
-      4585 SARAH_ADMIN  2026-12-13 08:52 2026-12-13 SUN APP_CONFIG         CONFIG    ALLOWED  Test date switched off                                                  
-      4584 SARAH_ADMIN  2026-12-13 08:52 2026-12-19 SAT PAYMENT            INSERT    DENIED   Invoice 1 would be overpaid                                             
-      4583 SARAH_ADMIN  2026-12-13 08:52 2026-12-19 SAT APP_CONFIG         CONFIG    ALLOWED  Test date 2026-12-19                                                    
+      5251 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN INVOICE            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      5250 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN PAYMENT            INSERT    ALLOWED                                                                          
+      5249 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN INVOICE            INSERT    ALLOWED  Self-service channel, not an employee                                   
+      5248 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      5247 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN CHARGING_SESSION   UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      5246 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN STATION            UPDATE    ALLOWED  Self-service channel, not an employee                                   
+      5245 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN CHARGING_SESSION   INSERT    ALLOWED  Self-service channel, not an employee                                   
+      5244 EVC_CHANNEL  2026-12-13 09:25 2026-12-13 SUN DRIVER_SITE        INSERT    ALLOWED  Self-service channel, not an employee                                   
+      5243 EVC_CLERK    2026-12-13 09:25 2026-12-13 SUN INVOICE            UPDATE    ALLOWED                                                                          
+      5242 SARAH_ADMIN  2026-12-13 09:25 2026-12-13 SUN APP_CONFIG         CONFIG    ALLOWED  Test date switched off                                                  
+      5241 SARAH_ADMIN  2026-12-13 09:25 2026-12-19 SAT PAYMENT            INSERT    DENIED   Invoice 1 would be overpaid                                             
+      5240 SARAH_ADMIN  2026-12-13 09:25 2026-12-19 SAT APP_CONFIG         CONFIG    ALLOWED  Test date 2026-12-19                                                    
 
 12 rows selected. 
 
@@ -29,39 +29,42 @@ WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 06:52:45
 
 DB_USER      TABLE_NAME            ALLOWED     DENIED
 ------------ ------------------ ---------- ----------
-SARAH_ADMIN  SITE                      107        209
-SARAH_ADMIN  PAYMENT                   423        106
-SARAH_ADMIN  TARIFF                     95         79
-SARAH_ADMIN  DRIVER                    171         39
-SARAH_ADMIN  INVOICE                   486         36
-SARAH_ADMIN  CHARGING_SESSION          473         36
-SARAH_ADMIN  STATION                   357         36
-SARAH_ADMIN  DRIVER_SITE               275         36
-SARAH_ADMIN  MAINTENANCE_TICKET        200         36
-SARAH_ADMIN  EMPLOYEE                   49         36
-SARAH_ADMIN  PLATFORM                   35         36
-SARAH_ADMIN  FACILITY_TYPE              35         36
-SARAH_ADMIN  HOLIDAYS                   18         36
-EVC_CLERK    DRIVER_SITE                 0          8
-EVC_CLERK    INVOICE                    18          6
-SARAH_ADMIN  APP_CONFIG                730          0
-EVC_CHANNEL  CHARGING_SESSION           56          0
-EVC_CHANNEL  STATION                    56          0
-EVC_CHANNEL  INVOICE                    55          0
-EVC_CHANNEL  DRIVER_SITE                28          0
-EVC_CHANNEL  PAYMENT                    27          0
+SARAH_ADMIN  SITE                      125        237
+SARAH_ADMIN  PAYMENT                   470        124
+SARAH_ADMIN  TARIFF                    109         95
+SARAH_ADMIN  DRIVER                    195         51
+SARAH_ADMIN  INVOICE                   536         48
+SARAH_ADMIN  CHARGING_SESSION          526         48
+SARAH_ADMIN  STATION                   395         48
+SARAH_ADMIN  DRIVER_SITE               311         48
+SARAH_ADMIN  MAINTENANCE_TICKET        223         48
+SARAH_ADMIN  EMPLOYEE                   59         48
+SARAH_ADMIN  PLATFORM                   43         48
+SARAH_ADMIN  FACILITY_TYPE              43         48
+SARAH_ADMIN  HOLIDAYS                   24         48
+EVC_CLERK    DRIVER_SITE                 0         10
+EVC_CLERK    INVOICE                    20          6
+EVC_CLERK    MAINTENANCE_TICKET          1          1
+SARAH_ADMIN  APP_CONFIG                816          0
+EVC_CHANNEL  STATION                    68          0
+EVC_CHANNEL  CHARGING_SESSION           68          0
+EVC_CHANNEL  INVOICE                    65          0
+EVC_CHANNEL  DRIVER_SITE                34          0
+EVC_CHANNEL  PAYMENT                    31          0
+EVC_CHANNEL  MAINTENANCE_TICKET          1          0
+EVC_CLERK    STATION                     1          0
 
-21 rows selected. 
+24 rows selected. 
 
 3. Who switched the test date on or off?
 
 DB_USER      LOGGED_AT           MESSAGE                                                                 
 ------------ ------------------- ------------------------------------------------------------------------
-SARAH_ADMIN  2026-12-13 08:52:32 Test date switched off                                                  
-SARAH_ADMIN  2026-12-13 08:52:32 Test date 2026-12-19                                                    
-SARAH_ADMIN  2026-12-13 08:52:32 Test date 2026-12-25                                                    
-SARAH_ADMIN  2026-12-13 08:52:32 Test date 2027-01-02                                                    
-SARAH_ADMIN  2026-12-13 08:52:32 Test date 2026-12-26                                                    
+SARAH_ADMIN  2026-12-13 09:25:36 Test date switched off                                                  
+SARAH_ADMIN  2026-12-13 09:25:36 Test date 2026-12-19                                                    
+SARAH_ADMIN  2026-12-13 09:25:36 Test date 2026-12-25                                                    
+SARAH_ADMIN  2026-12-13 09:25:36 Test date 2027-01-02                                                    
+SARAH_ADMIN  2026-12-13 09:25:36 Test date 2026-12-26                                                    
 
 5 rows selected. 
 

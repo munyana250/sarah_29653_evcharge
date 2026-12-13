@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 06:51:47
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 07:24:56
 
 1 row selected. 
 

@@ -7,7 +7,7 @@
 
 | Who | Database account | Pages |
 |---|---|---|
-| Employee desk | `evc_clerk` | Dashboard, Charging, Payments, Session search, Stations |
+| Employee desk | `evc_clerk` | Dashboard, Charging, Payments, Session search, Stations, Maintenance |
 | Driver self-service | `evc_channel` | Charging, Payments, Stations |
 | Analyst | `evc_analyst` | Dashboard, Audit log, Stations |
 
@@ -20,8 +20,8 @@ python3 -m venv .venv
 cp .env.example .env        # fill in: DB_DSN=localhost:1521/wed_29653_sarah_evcharge_db and <your_password> for each user
 .venv/bin/streamlit run innovation/app.py --server.address localhost
 ```
-Run it from the project folder, because the colours are in `.streamlit/config.toml`. Open http://localhost:8501. Automatic check: `.venv/bin/python innovation/test_app.py`. It really uses the app, so it adds one
-small demo session each time.
+Run it from the project folder, because the colours are in `.streamlit/config.toml`. Open http://localhost:8501. Automatic check: `.venv/bin/python innovation/test_app.py`. It really uses the app, and
+deletes its demo sessions at the end. The audit log keeps the attempts.
 
 ## Why it cannot go around the rules
 - **It never writes to a table.** It calls `pkg_charging` or the procedures, so every trigger fires.
@@ -35,7 +35,9 @@ small demo session each time.
 3. **Driver self-service → Charging:** the same action works, because drivers may charge every day. Stop it, then pay in **Payments**.
 4. **Analyst → Audit log:** the refused attempt of EVC_CLERK is at the top.
 5. **Employee desk → Session search:** type `web' OR '1'='1`. Result: 0 sessions.
-6. `EXEC prc_set_test_date(NULL)`.
+6. Optional: report a fault when stopping a session. The station goes out of service. Set a Saturday (`DATE '2026-12-19'`) and close the fault
+   in **Employee desk → Maintenance**. The station is available again.
+7. `EXEC prc_set_test_date(NULL)`.
 
 ## Screenshots
 All taken from the running app on the real PDB.

@@ -106,7 +106,7 @@ drivers, 105 stations and 25 sites. There are no orphan rows.
 
 | Deliverable | Where |
 |---|---|
-| Tables, constraints, indexes and 5 views | [database/ddl/](database/ddl/) |
+| Tables, constraints, indexes and 6 views | [database/ddl/](database/ddl/) |
 | Staging, cleaning and loading | [database/dml/](database/dml/) |
 | Constraint tests, CASCADE / SET NULL / NO ACTION, validation | [database/tests/](database/tests/) |
 | Joins, GROUP BY, subqueries, views, execution plan | [queries/](queries/) |
@@ -263,7 +263,7 @@ For a quick check of phases III to VI, run [00_verify_everything.sql](queries/00
 
 ## Innovation
 
-I built a web app with Python (Streamlit and python-oracledb). Employees can start and stop sessions and record payments, drivers can do
+I built a web app with Python (Streamlit and python-oracledb). Employees can start and stop sessions, record payments and close repaired faults, drivers can do
 it themselves, and analysts can see the reports and the audit log.
 
 The app calls the PL/SQL procedures, so the triggers still apply. Here an employee tries to start a session on a Wednesday:

@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 06:52:23
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 07:25:29
 
 1 row selected. 
 
@@ -12,8 +12,8 @@ Table TMP_SPEED dropped.
 
 Table TMP_SPEED created.
 
-Row by row   : 310 ms for 33,950 rows
-Bulk (by 100): 10 ms for 33,950 rows
+Row by row   : 340 ms for 33,950 rows
+Bulk (by 100): 30 ms for 33,950 rows
 
 
 PL/SQL procedure successfully completed.

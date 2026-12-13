@@ -69,5 +69,12 @@ JOIN   site si          ON si.site_id = st.site_id
 JOIN   facility_type ft ON ft.facility_type_id = si.facility_type_id
 WITH READ ONLY CONSTRAINT ro_vw_station_status;
 
+-- 6. Faults that are not repaired yet, for the maintenance page of the app.
+CREATE OR REPLACE VIEW vw_open_ticket AS
+SELECT ticket_id, station_id, fault_description, opened_at
+FROM   maintenance_ticket
+WHERE  closed_at IS NULL
+WITH READ ONLY CONSTRAINT ro_vw_open_ticket;
+
 COLUMN view_name FORMAT A28
 SELECT view_name, read_only FROM user_views ORDER BY view_name;

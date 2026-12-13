@@ -20,6 +20,7 @@ GRANT EXECUTE ON fn_check_day            TO evc_employee_role;
 GRANT SELECT  ON vw_session_details      TO evc_employee_role;
 GRANT SELECT  ON vw_invoice_balance      TO evc_employee_role;
 GRANT SELECT  ON vw_station_status       TO evc_employee_role;
+GRANT SELECT  ON vw_open_ticket          TO evc_employee_role;
 GRANT SELECT  ON vw_monthly_site_summary TO evc_employee_role;
 GRANT SELECT  ON vw_upcoming_holidays    TO evc_employee_role;
 

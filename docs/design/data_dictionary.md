@@ -286,4 +286,5 @@ cost 9. With it: index range scan, cost 3.
 | vw_invoice_balance | Money paid and still owed per invoice | WITH READ ONLY: money can be read here, never changed |
 | vw_active_driver | Active drivers, can be edited by the administrator | WITH CHECK OPTION: an edit may not push a row out of the view |
 | vw_station_status | Station board with open tickets, for the app | WITH READ ONLY |
+| vw_open_ticket | Faults that are not repaired yet, for the app | WITH READ ONLY |
 | vw_upcoming_holidays | Holidays of next month | WITH READ ONLY |

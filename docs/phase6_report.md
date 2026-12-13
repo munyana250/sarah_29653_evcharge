@@ -79,7 +79,7 @@ hundredths of a second, and one function keeps the price rule in one place.
 | User | Role | Can | Cannot |
 |---|---|---|---|
 | sarah_admin | DBA in this PDB | Everything, including the test date. The day rule applies to this user too | – |
-| evc_clerk (staff) | evc_employee_role | Run `pkg_charging` and the search; read 5 views | Touch any table, set the test date, read the audit log |
+| evc_clerk (staff) | evc_employee_role | Run `pkg_charging` and the search; read 6 views | Touch any table, set the test date, read the audit log |
 | evc_channel (stations, drivers) | evc_channel_role | Start, end and pay a session, every day | Back-office work, reports |
 | evc_analyst | evc_analyst_role | Read reports and the audit log | Change anything |
 

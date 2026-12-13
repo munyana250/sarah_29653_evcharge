@@ -2,7 +2,7 @@ SQL Format Cleared
 
 PDB                            DB_USER        RUN_AT             
 ------------------------------ -------------- -------------------
-WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-12 22:53:19
+WED_29653_SARAH_EVCHARGE_DB    SARAH_ADMIN    2026-12-13 07:23:49
 
 1 row selected. 
 
@@ -22,14 +22,18 @@ View VW_ACTIVE_DRIVER created.
 View VW_STATION_STATUS created.
 
 
+View VW_OPEN_TICKET created.
+
+
 VIEW_NAME                    R
 ---------------------------- -
 VW_ACTIVE_DRIVER             N
 VW_INVOICE_BALANCE           Y
 VW_MONTHLY_SITE_SUMMARY      N
+VW_OPEN_TICKET               Y
 VW_SESSION_DETAILS           N
 VW_STATION_STATUS            Y
 VW_UPCOMING_HOLIDAYS         Y
 
-6 rows selected. 
+7 rows selected. 
 

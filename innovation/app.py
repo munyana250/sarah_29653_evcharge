@@ -127,7 +127,7 @@ NAMES = {  # database column -> heading on the screen
     "paid_rwf": "Paid (RWF)", "balance_rwf": "Balance (RWF)", "due_date": "Due date", "audit_id": "No.", "db_user": "User",
     "logged_at": "Time", "rule_date": "Date checked", "table_name": "Table", "operation": "Operation", "result": "Result",
     "message": "Message", "allowed": "Allowed", "denied": "Denied", "month": "Month", "sessions": "Sessions",
-    "billed_rwf": "Billed (RWF)",
+    "billed_rwf": "Billed (RWF)", "ticket_id": "Ticket", "fault_description": "Fault", "opened_at": "Reported",
 }
 
 
@@ -139,7 +139,7 @@ def table(data, **options):
             columns[name] = st.column_config.NumberColumn(label, format="localized")
         elif name in ("due_date", "rule_date"):
             columns[name] = st.column_config.DateColumn(label, format="DD MMM YYYY")
-        elif name in ("started_at", "logged_at"):
+        elif name in ("started_at", "logged_at", "opened_at"):
             columns[name] = st.column_config.DatetimeColumn(label, format="DD MMM YYYY, HH:mm")
         else:
             columns[name] = st.column_config.Column(label, width="large" if name == "message" else None)
@@ -292,6 +292,26 @@ def page_stations():
     table(data if choice == "All stations" else data[data.status == choice])
 
 
+def page_maintenance():
+    header("Maintenance", "Faults reported at the stations")
+    show_day_rule()
+    show_message()
+    tickets = query(f"SELECT * FROM {OWNER}.vw_open_ticket ORDER BY opened_at, ticket_id")
+    if tickets.empty:
+        st.info("No open faults.", icon=":material/check_circle:")
+        return
+    table(tickets)
+    faults = {int(t.ticket_id): f"Ticket {t.ticket_id}: station {t.station_id}, {t.fault_description}" for t in tickets.itertuples()}
+    with st.form("repair"):
+        st.subheader("Close a repaired fault", anchor=False)
+        ticket = st.selectbox("Fault", list(faults), format_func=faults.get)
+        technician = st.number_input("Employee number of the technician", value=4, step=1)
+        if st.form_submit_button("Mark as repaired", type="primary", icon=":material/build:"):
+            if call("pkg_charging.prc_close_ticket", [ticket, int(technician)]):
+                st.session_state["message"] = f"Ticket {ticket} is closed."
+                st.rerun()
+
+
 def page_audit():
     header("Audit log", "Every attempt to change data, allowed or denied")
     users = query(f"""SELECT db_user, SUM(CASE result WHEN 'ALLOWED' THEN 1 ELSE 0 END) AS allowed,
@@ -312,12 +332,12 @@ def page_audit():
 # ---------- sidebar: choose the role, then the page ----------
 PAGES = {
     "CLERK": {"Dashboard": page_dashboard, "Charging": page_charge, "Payments": page_payment,
-              "Session search": page_search, "Stations": page_stations},
+              "Session search": page_search, "Stations": page_stations, "Maintenance": page_maintenance},
     "CHANNEL": {"Charging": page_charge, "Payments": page_payment, "Stations": page_stations},
     "ANALYST": {"Dashboard": page_dashboard, "Audit log": page_audit, "Stations": page_stations},
 }
 ICONS = {"Dashboard": "dashboard", "Charging": "ev_station", "Payments": "payments", "Session search": "search",
-         "Stations": "location_on", "Audit log": "fact_check"}
+         "Stations": "location_on", "Audit log": "fact_check", "Maintenance": "build"}
 
 st.sidebar.markdown("### :material/ev_station: EV Charging Rwanda")
 account = st.sidebar.selectbox("Signed in as", list(ACCOUNTS))
