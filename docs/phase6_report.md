@@ -159,23 +159,12 @@ All screenshots are in `screenshots/`, and the text outputs in `screenshots/outp
 
 ## Q8. Feedback
 
-**What worked well.** Putting the rule in one procedure. All 13 triggers call `prc_enforce_day_rule`, so a correction is made once and
-every table follows. The autonomous transaction also did exactly what we needed: the change is cancelled and the DENIED row is still there. And the
-web app did not need a single line about weekdays, because the database already says no.
+**What worked well.** The rule is in one procedure that all 13 triggers call, so I only had to write it once. The audit log also works as it
+should: the change is cancelled, but the DENIED row stays.
 
-**What was difficult.** The hardest part was not the triggers. It was configuring Oracle in Docker and getting every tool connected to it.
-The database was healthy, but the login failed because of a wrong username, and VS Code opened the SQL files in an extension made for another
-database. We solved it by checking one layer at a time: container, port, PDB, username, password. It matters in this phase
-too, because the tests need several users (administrator, clerk, station account), and each one needs a working connection.
+**What was difficult.** The hardest part was setting up Oracle in Docker and connecting to it. I was using the wrong username, and VS Code
+opened my SQL files with the SQL Server extension. I solved it by checking the container, the port, the PDB name and the user one by one.
+The "upcoming month" rule was also hard to understand, and I had to decide what it means before writing the function.
 
-In the rules themselves, the sentence "public holidays of the upcoming month" took more thinking than the code. Taken literally it never blocks
-anything, because today is never in next month. We had to choose a meaning, explain it, and test the end of December carefully.
-
-The audit log also gave a surprise. 117 attempts produced 119 rows, and at first that looked like a bug. It was not: deleting from DRIVER or
-SITE also deletes from DRIVER_SITE, and that table has its own trigger.
-
-**What we would improve with more time.**
-- Read each setting once. In one charging session, 48 of 121 executions only read APP_CONFIG.
-- Replace the 2027 holidays with the official list when the government publishes it. Today they are marked as not confirmed.
-- Stop using the owner of the tables for daily work, because a DBA can switch a trigger off.
-- Send a message to the manager when many attempts are refused on one day, instead of waiting for someone to open the log.
+**What I would improve.** I would cache the settings, because 48 of the 121 executions in one session only read `APP_CONFIG`. I would also
+replace the 2027 holidays when the official list is published, and send the manager a message when there are many denied attempts.

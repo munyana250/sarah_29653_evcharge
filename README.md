@@ -7,9 +7,9 @@
 | **Course** | INSY 8311 – Database Development with PL/SQL, AUCA, 2026–2027 Semester I |
 | **Instructor** | Eric Maniraguha |
 
-A driver plugs in a car, charges for two hours and leaves. Someone has to know which station was used, how much energy went
-into the car, what it costs in francs, and whether the driver paid. This project is the Oracle database that keeps track of
-all that, with a small web app on top.
+This is my capstone project for INSY 8311. It is an Oracle database for a company that runs electric car chargers in Rwanda. It
+records each charging session, calculates the price in RWF, creates the invoice and keeps track of the payment. There is also a small web app
+to use it.
 
 ![App](innovation/screenshots/01_dashboard.png)
 
@@ -19,30 +19,27 @@ all that, with a small web app on top.
 
 ## Problem and objectives
 
-**Problem.** If a charging operator keeps sessions in one place, prices in another and payments in a third, simple questions
-become hard. Was this session billed? Who still owes money? Is that station broken, or just busy? The operator loses income
-without noticing, and drivers arrive at stations that do not work.
+A charging company has to know who charged, how much energy they used, what they owe and whether they paid. When this is kept in separate
+files, some sessions are never billed and broken stations are noticed late.
 
-**Main objective.** Follow every charging session in one database, from plug-in to payment.
+The main objective is to keep the whole process, from plugging in to paying, in one database. More specifically, the system should:
 
-**Specific objectives**
-1. Keep each fact once: sessions, stations, drivers, tariffs, invoices and payments, all in 3NF.
-2. Let only active drivers charge, at a station that is free. One car per station.
-3. Price each session in RWF, with a tariff that depends on the date and the hour.
-4. Record every payment attempt, even a failed one, and always know what is left to pay.
-5. Stop employees from changing data on weekdays and public holidays, and write down every attempt.
-6. Give staff, drivers and analysts an app that cannot go around these rules.
+1. store sessions, stations, drivers, prices, invoices and payments without duplicates (3NF);
+2. accept a session only if the driver is active and the station is free;
+3. calculate the price in RWF according to the date and time;
+4. record all payment attempts and the remaining balance;
+5. block changes by employees on weekdays and public holidays, and log every attempt;
+6. give staff, drivers and analysts a simple app that follows the same rules.
 
 ## Data source
 
-The sessions are real. They come from *Replication Data for: A Field Experiment on Workplace Norms and Electric Vehicle
-Charging Etiquette* on Harvard Dataverse: https://doi.org/10.7910/DVN/NFPQLW. The file has 3,395 sessions and 24 columns
-(455 KB), and its licence is CC0 1.0. The [dataset card](data/dataset_card.md) lists its problems, with counts.
+I used a public dataset from Harvard Dataverse, *Replication Data for: A Field Experiment on Workplace Norms and Electric Vehicle Charging
+Etiquette* (https://doi.org/10.7910/DVN/NFPQLW). It has 3,395 charging sessions in 24 columns (455 KB, licence CC0 1.0). More details
+are in the [dataset card](data/dataset_card.md).
 
-**It is American data, not Rwandan.** We found no public dataset of charging sessions in Rwanda, so the project does not
-pretend to have one: no site was renamed after a place in Kigali. What is Rwandan is the system around the data: prices in RWF, the
-public holidays and Kigali time. The two tariffs (250 and 300 RWF per kWh) are our own assumptions. Invoices and payments
-were not in the file. Our PL/SQL creates them from the 379 sessions that were paid.
+The data comes from workplaces in the US. I could not find a public dataset of charging sessions in Rwanda, so I kept the original data
+and did not rename any site. The RWF prices, the public holidays and the time zone are for Rwanda. The prices (250 and 300 RWF per
+kWh) are my own assumptions. The file has no invoices or payments. The PL/SQL code creates them from the 379 paid sessions.
 
 ## The seven phases
 
@@ -56,13 +53,13 @@ were not in the file. Our PL/SQL creates them from the 379 sessions that were pa
 | [VI](#phase-vi--triggers-auditing-and-security) | Who may change what, and when | Complete |
 | [VII](#phase-vii--innovation-and-presentation) | The web app, the pipeline and the presentation | Complete |
 
-Every screenshot is on [one page](screenshots/README.md), and the text output of every script is in [screenshots/output/](screenshots/output/).
+All screenshots are on [this page](screenshots/README.md). The output of each script is in [screenshots/output/](screenshots/output/).
 
 ### Phase I – Business Process Modeling
 
-**The process: charging session → billing → payment.** A driver scans a station. If both are valid, the session opens and the
-station is marked as in use. When the driver stops, the system works out the cost and creates an invoice, unless the session is
-free. The driver pays by mobile money, card or cash, and the finance officer follows up what is still unpaid.
+The process I modelled is charging session → billing → payment. The driver scans a station and the system checks both of them before
+opening the session. At the end it calculates the cost and creates an invoice, except for free sessions. The driver pays by mobile
+money, card or cash, and the finance officer follows up late invoices.
 
 | Deliverable | Where |
 |---|---|
@@ -73,15 +70,12 @@ free. The driver pays by mobile money, card or cash, and the finance officer fol
 
 ![Business process diagram](docs/business_process/business_process_diagram.png)
 
-The letters on the tasks show what happens to the data: **C**reate, **R**etrieve, **U**pdate. Nothing is deleted.
+C, R and U on the tasks mean create, retrieve and update. This process never deletes data.
 
 ### Phase II – Data Sourcing and Normalization
 
-The raw file is one wide table, and some columns only repeat what others say: eleven of them can be calculated from the start
-and end times. After normalization, 24 columns became 7 related tables.
-
-The least obvious table is `DRIVER_SITE`. The distance from home to work looks like a fact about the driver, but the same driver
-can charge at two sites. So the distance belongs to the pair, and the pair needs its own table.
+The original file is one table with 24 columns. Eleven of them can be calculated from the start and end times, so I dropped those. The rest
+became 7 tables in 3NF. `DRIVER_SITE` is a junction table, because the distance to work depends on both the driver and the site.
 
 | Deliverable | Where |
 |---|---|
@@ -93,11 +87,9 @@ can charge at two sites. So the distance belongs to the pair, and the pair needs
 
 ### Phase III – Database Creation
 
-The project has its own PDB, its own admin user (`sarah_admin`) and three tablespaces: one for data, one for indexes and one
-for temporary work.
-
-EM Express no longer exists in this Oracle version. The brief allows SQL Developer's DBA panel instead, but the DBA panel in SQL Developer for VS
-Code has no tablespaces page. [This query](queries/07_tablespaces_page.sql) shows the same information: PDB, user and tablespaces.
+The PDB has its own admin user, `sarah_admin`, and three tablespaces for data, indexes and temporary work. EM Express is not available in
+this Oracle version, and SQL Developer for VS Code has no tablespaces page. I used [a query](queries/07_tablespaces_page.sql) to show the
+same information.
 
 | Deliverable | Where |
 |---|---|
@@ -109,10 +101,8 @@ Code has no tablespaces page. [This query](queries/07_tablespaces_page.sql) show
 
 ### Phase IV – Tables and Data Loading
 
-The CSV first goes into a staging table where everything is text. It is cleaned there, and only then moved into the real tables. The strangest
-problem was the dates: every session was in the year 0014 or 0015 instead of 2014 or 2015.
-
-All 3,395 sessions arrived, with 85 drivers, 105 stations and 25 sites, and no orphan rows.
+The CSV is loaded into a staging table as text, cleaned there, and then moved to the real tables. All 3,395 sessions were loaded, with 85
+drivers, 105 stations and 25 sites. There are no orphan rows.
 
 | Deliverable | Where |
 |---|---|
@@ -130,7 +120,7 @@ More screenshots: [constraints refusing bad data](screenshots/phase4_02_constrai
 
 ### Phase V – PL/SQL Development
 
-The rules of the business live here, not in the app. A summary is in [PL/SQL, triggers and security](#plsql-triggers-and-security).
+The [section on PL/SQL](#plsql-triggers-and-security) below explains the main procedures.
 
 | Deliverable | Where |
 |---|---|
@@ -141,13 +131,12 @@ The rules of the business live here, not in the app. A summary is in [PL/SQL, tr
 | 5 window-function analyses | [plsql/analytics/](plsql/analytics/README.md) |
 | 120 tests, all passing: normal, edge and invalid cases for every subprogram | [tests/](tests/README.md), [results](screenshots/phase5_02_test_results.png) |
 
-Some answers the analyses gave:
-- **14 of the 85 drivers use 51% of all the energy.** Losing a few of them would hurt.
-- **Site 493904 is the busiest but only 8th in income,** because most of its sessions are free.
-- **At station 474204, the next driver often plugs in within 30 minutes** of the last one leaving. That suggests people are
-  waiting, so it is the first place to add a station.
+Some results from the analyses:
+- 14 of the 85 drivers use 51% of the energy.
+- Site 493904 has the most sessions but is only 8th in income, because most of its sessions are free.
+- At station 474204 the next driver often arrives less than 30 minutes after the last one, so people may be waiting there.
 
-This screenshot shows what happens when ending a session fails half-way. The state before and after is the same:
+In the test below, the last step of ending a session fails on purpose. Nothing is changed in the database:
 
 ![Rollback test](screenshots/phase5_03_rollback_test.png)
 
@@ -156,8 +145,8 @@ More screenshots: [compiled code](screenshots/phase5_01_compiled_objects.png) ·
 
 ### Phase VI – Triggers, Auditing and Security
 
-Employees cannot insert, update or delete from Monday to Friday, or on a public holiday. A refused change disappears, but the
-attempt stays in the audit log with the user, the time, the table and the reason.
+Employees cannot insert, update or delete from Monday to Friday or on public holidays. Every attempt is saved in the audit log, even
+when it is refused.
 
 | Deliverable | Where |
 |---|---|
@@ -169,19 +158,18 @@ attempt stays in the audit log with the user, the time, the table and the reason
 
 ![Changes refused on weekdays and holidays](screenshots/phase6_01_day_rule.png)
 
-**The report questions, in short** (full answers in the [report](docs/phase6_report.pdf))
+The full answers are in the [report](docs/phase6_report.pdf). In short:
 
-| Question | Answer |
+| Question | Short answer |
 |---|---|
-| 1. Which holidays are in the upcoming month? | From the first to the last day of the next month. In December that is January of the next year |
-| 2. Why a compound trigger? | On `PAYMENT` we check the day first, collect the invoices row by row, and check for overpayment at the end. A simple row trigger would fail with ORA-04091 (mutating table) |
-| 3. How does a denied attempt stay in the log? | The log is written in its own transaction, so cancelling the change does not cancel the log |
-| 4. What did TKPROF show? | One session needs 121 executions. In bulk billing it is about 4.3 per session |
-| 5. Who can do what? | Staff use the package, stations use three procedures, analysts only read. Nobody except the administrator can touch a business table |
-| 6. Where could SQL injection happen? | Only in the search, where the user picks the sort column. Values are bind variables, and the column must be on our list |
-| 7. How do you test a weekend on a Tuesday? | With a test date that only the administrator can set |
-| 8. What worked and what was hard? | The audit log worked well. The connection to Oracle in Docker was the hardest part, then the meaning of "upcoming month" |
-
+| 1. Upcoming month | The function takes the first and last day of the next month. In December, that is January of the next year |
+| 2. Compound trigger | On `PAYMENT` I need a check before the statement, one per row and one at the end. A row trigger alone gives ORA-04091 |
+| 3. Denied attempts | The log uses an autonomous transaction, so its row stays when the change is cancelled |
+| 4. TKPROF | One session took 121 executions. Bulk billing took about 4.3 per session |
+| 5. Access | Staff use the package, stations use three procedures and analysts can only read |
+| 6. SQL injection | It could happen in the session search. I used bind variables and a fixed list of sort columns |
+| 7. Testing dates | The administrator can set a test date, so I did not have to wait for a weekend |
+| 8. Feedback | The audit log worked well. Connecting to Oracle in Docker was the hardest part |
 
 More screenshots: [audit log](screenshots/phase6_02_audit_log.png) · [SQL injection](screenshots/phase6_03_sql_injection.png) ·
 [blocked user](screenshots/phase6_04_clerk_blocked.png) · [TKPROF](screenshots/phase6_05_tkprof.png)
@@ -197,15 +185,12 @@ More screenshots: [audit log](screenshots/phase6_02_audit_log.png) · [SQL injec
 
 ## Database design
 
-`CHARGING_SESSION` is in the middle: almost everything else explains it (who, where, with which app) or follows from it
-(invoice, payment). Grey tables have no foreign keys. There are 15 tables and 12 foreign keys. The meaning and reason of every column are in the
-[data dictionary](docs/design/data_dictionary.md).
+There are 15 tables and 12 foreign keys. The main one is `CHARGING_SESSION`, which links the driver and the station to the invoice. The grey tables have
+no foreign keys. Every column is explained in the [data dictionary](docs/design/data_dictionary.md).
 
 ![ERD](docs/design/erd.png)
 
 ## PL/SQL, triggers and security
-
-**What happens to one session**
 
 | Step | Code | What it does |
 |---|---|---|
@@ -214,22 +199,19 @@ More screenshots: [audit log](screenshots/phase6_02_audit_log.png) · [SQL injec
 | Bill | `prc_generate_invoice` | Uses `fn_active_tariff` and `fn_session_cost`. A free session gets no invoice |
 | Pay | `prc_record_payment` | Takes the amount and gives back the balance that is left |
 
-`pkg_charging` is what the staff use. It calls the same procedures and adds the office work: bulk billing, overdue invoices, reconciliation
-and maintenance tickets. None of these procedures commits, because only the caller knows when the whole job is finished.
+Employees use these through the package `pkg_charging`, which also has bulk billing, overdue invoices, reconciliation and maintenance
+tickets. The procedures do not commit. The program that calls them does.
 
-**How the data is protected**
-- **Day rule:** triggers on 13 tables refuse changes by employees on weekdays and holidays. All 39 combinations (13 tables, three operations) are tested. On `PAYMENT` a compound trigger also stops an invoice from being overpaid.
-- **Audit log:** it is written in a separate (autonomous) transaction, so a DENIED row survives the rollback.
-- **Roles:** staff, stations and analysts have separate accounts, and none of them can touch a business table directly. The station account
-  is free from the day rule, because drivers also need to charge on a Monday.
-- **SQL injection:** values are bind variables, and the sort column must be on a fixed list. The same attack that returned all 3,395 sessions from an
-  unsafe test function returns 0 from ours.
-
-To test the rule without waiting for a Monday, `prc_set_test_date` gives the database a pretend date. Only the admin can use it, and each use is logged.
+For security:
+- triggers on 13 tables apply the weekday and holiday rule, and the one on `PAYMENT` also prevents overpayment;
+- allowed and denied attempts are saved in `AUDIT_LOG`;
+- staff, stations and analysts have separate accounts, and none of them can change a table directly;
+- the station account can work every day, because drivers also charge on weekdays;
+- user input goes in as bind variables. An injection that returned all 3,395 sessions in an unsafe test function returned 0 in mine.
 
 ## How to run
 
-**You need:** Docker with the Oracle Database Free container named `oracle-free` (port 1521), SQLcl (`sqlcl`), and Python 3.11 or newer.
+You need Docker with the Oracle Database Free container named `oracle-free` (port 1521), SQLcl (`sqlcl`), and Python 3.11 or newer.
 
 ```bash
 docker start oracle-free
@@ -267,32 +249,24 @@ trace/run_tkprof.sh
 | 9 | `queries/04_audit_log_queries.sql` | Audit log |
 | Any time | `queries/00`, `05`, `06`, `07` | One-click check, tables and sample rows, compile check, tablespaces. They only read, and `05` to `07` are not part of `run_all.sh` |
 
-**If a change is refused, look at the calendar first.** After step 6, the day rule also applies to `sarah_admin`. Set a weekend date with
-`EXEC prc_set_test_date(DATE '2026-12-19')`, and turn it off with `EXEC prc_set_test_date(NULL)` when you finish.
+After step 6, changes are refused on weekdays, also for `sarah_admin`. To test on a weekday, set a Saturday with
+`EXEC prc_set_test_date(DATE '2026-12-19')` and switch it off afterwards with `EXEC prc_set_test_date(NULL)`.
 
-In a hurry? Run [00_verify_everything.sql](queries/00_verify_everything.sql) in SQL Developer. It checks phases III to VI in one go.
+For a quick check of phases III to VI, run [00_verify_everything.sql](queries/00_verify_everything.sql) in SQL Developer.
 
 ### If it does not connect
 
-Check in this order, and stop at the first problem:
-
-| Check | How | If it is wrong |
-|---|---|---|
-| 1. Is the container running? | `docker ps` shows `oracle-free` as *healthy* | `docker start oracle-free`, then wait until it is healthy |
-| 2. Is it the right port? | Host `localhost`, port `1521` | Use an Oracle tool. A web browser cannot open this port |
-| 3. Is it the right database? | Service name `wed_29653_sarah_evcharge_db`, not `FREE` | ORA-12514 means the name is wrong or the PDB is closed |
-| 4. Is it the right user? | `sarah_admin`, not `Sarah` | ORA-01017 means a wrong username or password |
-| 5. Is it the right extension? | Oracle SQL Developer in VS Code, not SQL Server | Choose the connection again at the bottom right |
-
-The data is in the Docker volume `oracle-data`, so restarting the container does not delete it.
+1. `docker ps` must show `oracle-free` as healthy. If not, run `docker start oracle-free` and wait a moment.
+2. Use host `localhost`, port `1521` and service name `wed_29653_sarah_evcharge_db`. ORA-12514 means the service name is wrong or the PDB is closed.
+3. The user is `sarah_admin`. ORA-01017 means a wrong username or password.
+4. In VS Code, use the Oracle SQL Developer extension, not the SQL Server one.
 
 ## Innovation
 
-The app is written in Python with Streamlit and python-oracledb. Employees start and stop sessions and take payments, drivers serve themselves, and analysts
-read the reports and the audit log. Each group connects with its own database account.
+I built a web app with Python (Streamlit and python-oracledb). Employees can start and stop sessions and record payments, drivers can do
+it themselves, and analysts can see the reports and the audit log.
 
-The app decides nothing about the rules. It calls the PL/SQL procedures, so if an employee tries to start a session on a Wednesday, the trigger
-says no and the app shows Oracle's message:
+The app calls the PL/SQL procedures, so the triggers still apply. Here an employee tries to start a session on a Wednesday:
 
 ![The app shows the refusal of the trigger](innovation/screenshots/02_employee_denied_weekday.png)
 
@@ -300,49 +274,32 @@ says no and the app shows Oracle's message:
 .venv/bin/streamlit run innovation/app.py --server.address localhost
 ```
 
-Installation, versions and more screenshots: [innovation/README.md](innovation/README.md).
+The installation steps and more screenshots are in [innovation/README.md](innovation/README.md).
 
 ## Data pipeline, challenges and future work
 
 ![Data pipeline](docs/pipeline/data_pipeline.png)
 
 ### Challenges
-**The hardest part came before any SQL: getting Oracle to run in Docker and connecting to it.** The container was running and the database
-was healthy, but the connection was still refused. From the outside, every cause looks the same: "it does not connect". There were in fact
-two small problems. The username was typed as `Sarah` instead of `sarah_admin`, which gives ORA-01017. And VS Code had two database extensions, so the SQL files opened in the one for Microsoft SQL Server, which
-cannot talk to Oracle.
 
-What helped was to stop guessing and check one layer at a time: the container, the port, the PDB, the username, the password. That order is
-now in [If it does not connect](#if-it-does-not-connect).
+The hardest part was setting up Oracle in Docker and connecting to it. The database was running, but I could not log in. I was using the wrong
+username, and VS Code was opening my SQL files with the SQL Server extension. I fixed it by checking the container, the port, the PDB
+name and the user one by one.
 
-**Every date was two thousand years old.** The file says 0014 and 0015 instead of 2014 and 2015, on all 3,395 rows. Nothing
-fails when you load that, because Oracle accepts the year 14. It only showed up when the quality problems were counted. The century is now
-corrected in the staging table, and the raw file stays as it was.
+Other problems:
 
-**Where does the distance belong?** At first it looks like a fact about the driver. But 34 drivers charge at more than one site, and the
-distance is different each time. It needed its own table, `DRIVER_SITE`.
-
-**The holiday rule can be read in two ways.** "Public holidays of the upcoming month" cannot mean *next month, seen from today*,
-because today is never in next month and nothing would ever be refused. We read it as a plan: in December you prepare the holidays of January, and the
-block works when those days arrive.
-
-**You cannot wait for a Saturday to test a weekend.** The rule takes its date from a function, so the administrator can set a test date.
-Each use is logged, otherwise it would be an easy way around the rule.
-
-**Half a franc disappeared.** A payment of 10.5 RWF was accepted as 11. The parameter copied the type of a whole-number column, so Oracle
-rounded the amount before our check could see it. A test found this, not a person.
-
-**Names we did not choose.** Two constraints were still called `SYS_C…`, although the others had proper names. They came from
-identity columns. They have names now, and the one-click check looks for this mistake.
-
-**The tools were not always what the brief expected.** EM Express is gone from this Oracle version, and SQL Developer for VS Code has no
-tablespaces page, so a query shows that information instead.
+- All the dates in the file had the wrong century (0014 instead of 2014). I corrected them in the staging table.
+- It was not clear what "public holidays of the upcoming month" means, because today is never in next month. I decided that the holidays
+  of January are planned in December and blocked when they arrive.
+- A payment of 10.5 RWF was saved as 11, because the parameter had the type of a whole-number column. A test showed it and I changed the type.
+- Two constraints still had automatic names (`SYS_C...`). I renamed them.
 
 ### Future work
-- **Reservations.** Short gaps between drivers at busy stations suggest that people wait. Booking a station would help them.
-- **A real mobile money connection.** Today the payment result is entered by hand. The provider should send it.
-- **Night jobs.** Billing and the overdue check could run by themselves with `DBMS_SCHEDULER`.
-- **Rwandan sessions.** With data from a local operator, the analyses would describe drivers here, not in the US.
+
+- Let drivers reserve a station, because some stations look busy.
+- Connect to a real mobile money service. Now the payment result is entered by hand.
+- Run the billing and the overdue check every night with `DBMS_SCHEDULER`.
+- Use data from a charging company in Rwanda.
 
 ## References
 
